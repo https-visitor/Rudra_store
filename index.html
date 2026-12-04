@@ -267,8 +267,8 @@
         .product-img-wrap {
             position: relative;
             width: 100%;
-            padding-top: 72%;
-            background: #111827;
+            padding-top: 85%;
+            background: transparent;
             cursor: pointer;
             overflow: hidden;
         }
@@ -756,7 +756,7 @@
     <!-- Main Store Front View -->
     <main class="main-container">
         <div class="product-grid" id="productGrid">
-            <!-- Products injected dynamically -->
+            <!-- Products injected dynamically from Multi-Firebase Storage -->
         </div>
     </main>
 
@@ -938,6 +938,55 @@
         </div>
     </div>
 
+    <!-- Full Screen HD Zoomable Image Lightbox Modal -->
+    <div id="fullScreenImgModal" 
+         onclick="if(event.target===this || event.target.id==='fsZoomStage') app.closeFullScreenImage()"
+         style="position:fixed; inset:0; background:rgba(5, 8, 16, 0.97); backdrop-filter:blur(14px); z-index:99999; display:none; align-items:center; justify-content:center; flex-direction:column; user-select:none; overflow:hidden; touch-action:none;">
+        
+        <!-- Top Controls Bar -->
+        <div style="position:fixed; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; z-index:20; pointer-events:none;">
+            <span id="fullScreenImgCounter" style="pointer-events:auto; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.8rem; font-weight:700; padding:6px 14px; border-radius:99px;">
+                1 / 1
+            </span>
+
+            <div style="pointer-events:auto; display:flex; gap:8px; align-items:center;">
+                <button type="button" onclick="app.adjustZoom(-0.5)" title="Zoom Out" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <span id="fsZoomLevel" style="background:rgba(168,85,247,0.25); border:1px solid rgba(168,85,247,0.5); color:#fff; font-size:0.75rem; font-weight:700; padding:5px 10px; border-radius:99px; min-width:52px; text-align:center;">
+                    1.0x
+                </span>
+                <button type="button" onclick="app.adjustZoom(0.5)" title="Zoom In" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button type="button" onclick="app.resetZoom()" title="Reset Zoom" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button type="button" onclick="app.closeFullScreenImage()" title="Close" style="width:40px; height:40px; border-radius:50%; background:rgba(239,68,68,0.85); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" id="fsPrevBtn" onclick="app.slideFullScreenImage(-1)" style="position:fixed; left:14px; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:1.1rem; cursor:pointer; z-index:20; display:flex; align-items:center; justify-content:center;">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Interactive Zoom & Pan Container -->
+        <div id="fsZoomStage" style="width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:zoom-in;">
+            <img id="fullScreenImgTag" src="" decoding="sync" draggable="false"
+                 style="max-width:95vw; max-height:85vh; object-fit:contain; border-radius:8px; transform-origin:center center; transition:transform 0.15s ease-out; image-rendering:high-quality; will-change:transform;">
+        </div>
+
+        <button type="button" id="fsNextBtn" onclick="app.slideFullScreenImage(1)" style="position:fixed; right:14px; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:1.1rem; cursor:pointer; z-index:20; display:flex; align-items:center; justify-content:center;">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div style="position:fixed; bottom:14px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.12); color:#cbd5e1; font-size:0.72rem; padding:4px 14px; border-radius:99px; pointer-events:none; white-space:nowrap;">
+            Double-tap / Pinch / Scroll to HD Zoom • Drag to Move
+        </div>
+    </div>
+
     <!-- Toast Notification Target -->
     <div id="toastContainer"></div>
 
@@ -947,6 +996,7 @@
         import { getDatabase, ref, set, update, onValue, push } 
                from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
 
+        // Default Firebase (Stores all User Data, Orders, Reviews, Chats & Settings)
         const firebaseConfig = {
             apiKey: "AIzaSyDeJeap763kAEYjjCXaTP4EEDfvmE29hEw",
             authDomain: "saurabhadmin-fd6cb.firebaseapp.com",
@@ -960,8 +1010,14 @@
         const fbApp = initializeApp(firebaseConfig);
         const db = getDatabase(fbApp);
 
+        // Multiple Storage Firebase Connections (Runs simultaneously with Default Firebase)
+        const storageDbs = {};
+        const storageListeners = {};
+
         window.state = {
             products: {},
+            productIndexes: {},
+            extraProducts: {},
             orders: {},
             reviews: {},
             blockedUsers: {},
@@ -981,25 +1037,95 @@
         };
 
         const app = {
+            fsZoom: {
+                scale: 1,
+                x: 0,
+                y: 0,
+                isDragging: false,
+                startX: 0,
+                startY: 0,
+                initialPinchDist: 0,
+                initialScale: 1,
+                lastTap: 0
+            },
+
             init() {
                 this.setupRealtimeListeners();
                 this.loadLocalProfile();
                 this.renderCart();
             },
 
-            setupRealtimeListeners() {
-                onValue(ref(db, 'products'), (snapshot) => {
-                    const data = snapshot.val();
-                    if (!data) {
-                        this.seedInitialProducts();
-                    } else {
-                        state.products = data;
-                        this.renderCategories();
-                        this.renderProducts();
-                        this.renderCart();
+            rebuildMergedProducts() {
+                const merged = {};
+                // Legacy/Default products if any
+                Object.entries(state.productIndexes || {}).forEach(([id, val]) => {
+                    if (val && !val._isPointer) {
+                        merged[id] = val;
+                    }
+                });
+                // Products from Multiple Extra Firebases
+                Object.values(state.extraProducts || {}).forEach(nodeProds => {
+                    Object.entries(nodeProds || {}).forEach(([id, prod]) => {
+                        merged[id] = prod;
+                    });
+                });
+                state.products = merged;
+                this.renderCategories();
+                this.renderProducts();
+                this.renderCart();
+            },
+
+            syncStorageNodes(nodesObj) {
+                const nodes = nodesObj || {};
+                const activeIds = Object.keys(nodes);
+
+                // Clean up removed nodes
+                Object.keys(storageDbs).forEach(nodeId => {
+                    if (!activeIds.includes(nodeId)) {
+                        if (storageListeners[nodeId]) storageListeners[nodeId]();
+                        delete storageListeners[nodeId];
+                        delete storageDbs[nodeId];
+                        delete state.extraProducts[nodeId];
                     }
                 });
 
+                // Connect all active Extra Storage Firebases simultaneously
+                activeIds.forEach(nodeId => {
+                    const node = nodes[nodeId];
+                    if (!node || !node.config || !node.config.databaseURL) return;
+
+                    if (!storageDbs[nodeId]) {
+                        try {
+                            const extraApp = initializeApp(node.config, 'user_storage_node_' + nodeId);
+                            const extraDb = getDatabase(extraApp);
+                            storageDbs[nodeId] = extraDb;
+
+                            storageListeners[nodeId] = onValue(ref(extraDb, 'products'), (snap) => {
+                                state.extraProducts[nodeId] = snap.val() || {};
+                                this.rebuildMergedProducts();
+                            });
+                        } catch (err) {
+                            console.error('Storage node connection error:', err);
+                        }
+                    }
+                });
+
+                this.rebuildMergedProducts();
+            },
+
+            setupRealtimeListeners() {
+                // 1. Listen to Multiple Storage Firebases
+                onValue(ref(db, 'storageNodes'), (snapshot) => {
+                    this.syncStorageNodes(snapshot.val() || {});
+                });
+
+                // 2. Default Firebase product index/legacy
+                onValue(ref(db, 'products'), (snapshot) => {
+                    state.productIndexes = snapshot.val() || {};
+                    this.rebuildMergedProducts();
+                });
+
+                // 3. All User Data Listeners on Default Firebase
                 onValue(ref(db, 'orders'), (snapshot) => {
                     state.orders = snapshot.val() || {};
                     this.renderUserOrderHistory();
@@ -1028,63 +1154,9 @@
                     this.renderUserChatMessages();
                 });
 
-                // Live Admin Find & Replace Code Patches Listener
                 onValue(ref(db, 'liveCodePatches'), (snapshot) => {
                     this.applyLiveCodePatches(snapshot.val() || {});
                 });
-            },
-
-            seedInitialProducts() {
-                const initial = {
-                    prod_1: {
-                        id: "prod_1",
-                        name: "Apex Cyberpunk Wireless Earbuds ANC",
-                        description: "Ultra-low 38ms gaming latency with Active Noise Cancellation and glowing case.",
-                        price: 2499,
-                        originalPrice: 4999,
-                        category: "Electronics",
-                        stock: 25,
-                        imageUrl: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80",
-                        gallery: [
-                            "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80",
-                            "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=600&auto=format&fit=crop&q=80"
-                        ]
-                    },
-                    prod_2: {
-                        id: "prod_2",
-                        name: "Matrix RGB Mechanical Keyboard",
-                        description: "Hot-swappable tactile switches with customizable per-key ambient backlighting.",
-                        price: 3899,
-                        originalPrice: 6999,
-                        category: "Electronics",
-                        stock: 14,
-                        imageUrl: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=80",
-                        gallery: []
-                    },
-                    prod_3: {
-                        id: "prod_3",
-                        name: "Stealth Obsidian Smart Fitness Watch",
-                        description: "Continuous SpO2, Heart-rate & sleep tracker with 14-day battery life.",
-                        price: 3299,
-                        originalPrice: 5499,
-                        category: "Electronics",
-                        stock: 18,
-                        imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80",
-                        gallery: []
-                    },
-                    prod_4: {
-                        id: "prod_4",
-                        name: "Cyber Streetwear Oversized Hoodie",
-                        description: "Heavyweight 450 GSM French Terry cotton with reflective neon graphic prints.",
-                        price: 1999,
-                        originalPrice: 3499,
-                        category: "Fashion",
-                        stock: 30,
-                        imageUrl: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format&fit=crop&q=80",
-                        gallery: []
-                    }
-                };
-                set(ref(db, 'products'), initial);
             },
 
             applySettings() {
@@ -1132,7 +1204,7 @@
                 if (prods.length === 0) {
                     grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text-muted);">
                         <i class="fa-solid fa-box-open" style="font-size: 3rem; margin-bottom: 12px;"></i>
-                        <p>No products found matching your criteria.</p>
+                        <p>No products available right now.</p>
                     </div>`;
                     return;
                 }
@@ -1152,8 +1224,11 @@
                     card.className = 'product-card';
                     card.innerHTML = `
                         <div class="product-img-wrap" onclick="app.showProductDetails('${prod.id}')">
-                            <img src="${prod.imageUrl || 'https://via.placeholder.com/400'}" alt="${prod.name}" loading="lazy">
+                            <img src="${prod.imageUrl || 'https://via.placeholder.com/400'}" alt="${prod.name}" decoding="async">
                             ${discount ? `<span class="badge-discount">${discount}% OFF</span>` : ''}
+                            <button type="button" onclick="event.stopPropagation(); app.openCardFullScreen('${prod.id}')" title="Zoom HD Image" style="position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; background:rgba(11,15,25,0.78); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.72rem; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:3;">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
                             <span style="position:absolute; bottom:8px; right:8px; background:rgba(11,15,25,0.85); border:1px solid rgba(245,158,11,0.4); color:#f59e0b; font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:99px; backdrop-filter:blur(4px); display:flex; align-items:center; gap:4px;">
                                 <i class="fa-solid fa-star"></i> ${avgRating} <span style="color:#94a3b8; font-weight:500;">(${prodReviews.length})</span>
                             </span>
@@ -1310,16 +1385,22 @@
                 const container = document.getElementById('productDetailContent');
                 container.innerHTML = `
                     <div style="display:flex; flex-direction:column; gap:16px;">
-                        <div id="detailSliderBox" style="position:relative; width:100%; height:270px; border-radius:var(--radius-md); overflow:hidden; background:#111; user-select:none;">
-                            <img id="detailActiveImg" src="${gallery[0]}" style="width:100%; height:100%; object-fit:contain; transition:opacity 0.2s ease;">
+                        <div id="detailSliderBox" 
+                             ontouchstart="this.dataset.touchStartX = event.changedTouches[0].screenX" 
+                             ontouchend="const dx = event.changedTouches[0].screenX - Number(this.dataset.touchStartX || 0); if(Math.abs(dx) > 40) app.slideDetailImage(dx < 0 ? 1 : -1);"
+                             style="position:relative; width:100%; height:320px; border-radius:var(--radius-md); overflow:hidden; background:transparent; user-select:none; touch-action:pan-y;">
+                            <img id="detailActiveImg" src="${this.getHighResImageUrl(gallery[0])}" onclick="app.openFullScreenImage()" title="Tap to HD Zoom" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-md); cursor:zoom-in; transition:opacity 0.2s ease;">
+                            <button type="button" onclick="app.openFullScreenImage()" title="HD Full Screen & Zoom" style="position:absolute; top:10px; right:10px; padding:6px 12px; border-radius:99px; background:rgba(11,15,25,0.82); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; backdrop-filter:blur(6px);">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> HD Zoom
+                            </button>
                             ${gallery.length > 1 ? `
-                                <button type="button" onclick="app.slideDetailImage(-1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.85); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; backdrop-filter:blur(6px);">
+                                <button type="button" onclick="app.slideDetailImage(-1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; backdrop-filter:blur(6px);">
                                     <i class="fa-solid fa-chevron-left"></i>
                                 </button>
-                                <button type="button" onclick="app.slideDetailImage(1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.85); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; backdrop-filter:blur(6px);">
+                                <button type="button" onclick="app.slideDetailImage(1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; backdrop-filter:blur(6px);">
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </button>
-                                <span id="detailImgCounter" style="position:absolute; bottom:10px; right:12px; background:rgba(11,15,25,0.85); border:1px solid var(--border-glass); color:#fff; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:99px;">
+                                <span id="detailImgCounter" style="position:absolute; bottom:10px; right:12px; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:99px;">
                                     1 / ${gallery.length}
                                 </span>
                             ` : ''}
@@ -1443,6 +1524,196 @@
                 this.openModal('productDetailModal');
             },
 
+            getHighResImageUrl(url) {
+                if (!url) return '';
+                return url.replace(/([?&])(w|width|h|height|q|quality)=\d+/gi, '')
+                          .replace(/\?&/, '?')
+                          .replace(/[?&]$/, '');
+            },
+
+            openCardFullScreen(productId) {
+                const prod = state.products[productId];
+                if (!prod) return;
+                const rawGallery = [prod.imageUrl, ...(prod.gallery || [])].filter(Boolean);
+                this.currentDetailGallery = [...new Set(rawGallery)];
+                this.currentDetailImgIdx = 0;
+                this.openFullScreenImage();
+            },
+
+            openFullScreenImage() {
+                if (!this.currentDetailGallery || !this.currentDetailGallery.length) return;
+                const modal = document.getElementById('fullScreenImgModal');
+                const prevBtn = document.getElementById('fsPrevBtn');
+                const nextBtn = document.getElementById('fsNextBtn');
+
+                const hasMultiple = this.currentDetailGallery.length > 1;
+                if (prevBtn) prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+                if (nextBtn) nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+
+                modal.style.display = 'flex';
+                this.resetZoom();
+                this.updateFullScreenImage();
+                this.bindZoomGestures();
+            },
+
+            closeFullScreenImage() {
+                const modal = document.getElementById('fullScreenImgModal');
+                if (modal) modal.style.display = 'none';
+                this.resetZoom();
+            },
+
+            slideFullScreenImage(step) {
+                if (!this.currentDetailGallery || this.currentDetailGallery.length <= 1) return;
+                const total = this.currentDetailGallery.length;
+                const nextIdx = (this.currentDetailImgIdx + step + total) % total;
+                this.resetZoom();
+                this.setDetailImage(nextIdx);
+                this.updateFullScreenImage();
+            },
+
+            updateFullScreenImage() {
+                const imgTag = document.getElementById('fullScreenImgTag');
+                const counter = document.getElementById('fullScreenImgCounter');
+                const idx = this.currentDetailImgIdx || 0;
+                const total = this.currentDetailGallery.length;
+
+                if (imgTag) {
+                    imgTag.src = this.getHighResImageUrl(this.currentDetailGallery[idx]);
+                }
+                if (counter) counter.innerText = `${idx + 1} / ${total}`;
+            },
+
+            applyZoomTransform(smooth = true) {
+                const imgTag = document.getElementById('fullScreenImgTag');
+                const stage = document.getElementById('fsZoomStage');
+                const levelBadge = document.getElementById('fsZoomLevel');
+                if (!imgTag) return;
+
+                if (this.fsZoom.scale <= 1) {
+                    this.fsZoom.scale = 1;
+                    this.fsZoom.x = 0;
+                    this.fsZoom.y = 0;
+                }
+
+                imgTag.style.transition = smooth ? 'transform 0.18s ease-out' : 'none';
+                imgTag.style.transform = `translate3d(${this.fsZoom.x}px, ${this.fsZoom.y}px, 0) scale(${this.fsZoom.scale})`;
+                if (stage) stage.style.cursor = this.fsZoom.scale > 1 ? 'grab' : 'zoom-in';
+                if (levelBadge) levelBadge.innerText = `${this.fsZoom.scale.toFixed(1)}x`;
+            },
+
+            adjustZoom(delta) {
+                this.fsZoom.scale = Math.min(5, Math.max(1, Number((this.fsZoom.scale + delta).toFixed(2))));
+                this.applyZoomTransform(true);
+            },
+
+            resetZoom() {
+                this.fsZoom.scale = 1;
+                this.fsZoom.x = 0;
+                this.fsZoom.y = 0;
+                this.applyZoomTransform(true);
+            },
+
+            bindZoomGestures() {
+                const stage = document.getElementById('fsZoomStage');
+                if (!stage || stage.dataset.zoomBound === '1') return;
+                stage.dataset.zoomBound = '1';
+
+                // Desktop Mouse Wheel Zoom
+                stage.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const delta = e.deltaY < 0 ? 0.35 : -0.35;
+                    this.adjustZoom(delta);
+                }, { passive: false });
+
+                // Desktop Double Click Zoom
+                stage.addEventListener('dblclick', (e) => {
+                    if (e.target.id !== 'fullScreenImgTag') return;
+                    if (this.fsZoom.scale > 1) {
+                        this.resetZoom();
+                    } else {
+                        this.fsZoom.scale = 2.5;
+                        this.applyZoomTransform(true);
+                    }
+                });
+
+                // Desktop Drag Pan
+                stage.addEventListener('mousedown', (e) => {
+                    if (this.fsZoom.scale <= 1 || e.target.id !== 'fullScreenImgTag') return;
+                    e.preventDefault();
+                    this.fsZoom.isDragging = true;
+                    this.fsZoom.startX = e.clientX - this.fsZoom.x;
+                    this.fsZoom.startY = e.clientY - this.fsZoom.y;
+                    stage.style.cursor = 'grabbing';
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!this.fsZoom.isDragging) return;
+                    this.fsZoom.x = e.clientX - this.fsZoom.startX;
+                    this.fsZoom.y = e.clientY - this.fsZoom.startY;
+                    this.applyZoomTransform(false);
+                });
+
+                window.addEventListener('mouseup', () => {
+                    if (this.fsZoom.isDragging) {
+                        this.fsZoom.isDragging = false;
+                        if (stage) stage.style.cursor = this.fsZoom.scale > 1 ? 'grab' : 'zoom-in';
+                    }
+                });
+
+                // Mobile Pinch-to-Zoom + Swipe + Drag + Double Tap
+                let touchSwipeStartX = 0;
+                stage.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 2) {
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        this.fsZoom.initialPinchDist = Math.hypot(dx, dy);
+                        this.fsZoom.initialScale = this.fsZoom.scale;
+                    } else if (e.touches.length === 1) {
+                        const now = Date.now();
+                        if (now - this.fsZoom.lastTap < 280 && e.target.id === 'fullScreenImgTag') {
+                            if (this.fsZoom.scale > 1) this.resetZoom();
+                            else { this.fsZoom.scale = 2.5; this.applyZoomTransform(true); }
+                        }
+                        this.fsZoom.lastTap = now;
+
+                        touchSwipeStartX = e.touches[0].clientX;
+                        if (this.fsZoom.scale > 1) {
+                            this.fsZoom.isDragging = true;
+                            this.fsZoom.startX = e.touches[0].clientX - this.fsZoom.x;
+                            this.fsZoom.startY = e.touches[0].clientY - this.fsZoom.y;
+                        }
+                    }
+                }, { passive: true });
+
+                stage.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 2 && this.fsZoom.initialPinchDist > 0) {
+                        e.preventDefault();
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        const dist = Math.hypot(dx, dy);
+                        const ratio = dist / this.fsZoom.initialPinchDist;
+                        this.fsZoom.scale = Math.min(5, Math.max(1, Number((this.fsZoom.initialScale * ratio).toFixed(2))));
+                        this.applyZoomTransform(false);
+                    } else if (e.touches.length === 1 && this.fsZoom.isDragging && this.fsZoom.scale > 1) {
+                        e.preventDefault();
+                        this.fsZoom.x = e.touches[0].clientX - this.fsZoom.startX;
+                        this.fsZoom.y = e.touches[0].clientY - this.fsZoom.startY;
+                        this.applyZoomTransform(false);
+                    }
+                }, { passive: false });
+
+                stage.addEventListener('touchend', (e) => {
+                    if (this.fsZoom.scale === 1 && e.changedTouches.length === 1 && !this.fsZoom.isDragging) {
+                        const dx = e.changedTouches[0].clientX - touchSwipeStartX;
+                        if (Math.abs(dx) > 50) {
+                            this.slideFullScreenImage(dx < 0 ? 1 : -1);
+                        }
+                    }
+                    this.fsZoom.isDragging = false;
+                    this.fsZoom.initialPinchDist = 0;
+                });
+            },
+
             slideDetailImage(step) {
                 if (!this.currentDetailGallery || this.currentDetailGallery.length <= 1) return;
                 const total = this.currentDetailGallery.length;
@@ -1456,7 +1727,7 @@
 
                 const mainImg = document.getElementById('detailActiveImg');
                 const counter = document.getElementById('detailImgCounter');
-                if (mainImg) mainImg.src = this.currentDetailGallery[idx];
+                if (mainImg) mainImg.src = this.getHighResImageUrl(this.currentDetailGallery[idx]);
                 if (counter) counter.innerText = `${idx + 1} / ${this.currentDetailGallery.length}`;
 
                 this.currentDetailGallery.forEach((_, i) => {
@@ -1507,6 +1778,7 @@
                     ([_, r]) => r.productId === productId && r.userId === userId
                 );
 
+                // Reviews are saved in Default Firebase (db)
                 if (existingEntry) {
                     const [existingKey] = existingEntry;
                     update(ref(db, `reviews/${existingKey}`), {
@@ -1733,6 +2005,7 @@
                     };
                 });
 
+                // Save Order in Default Firebase (db)
                 const orderRef = push(ref(db, 'orders'));
                 const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
 
@@ -1749,10 +2022,14 @@
                     timestamp: Date.now()
                 };
 
+                // Update Stock in the respective Extra Storage Firebase
                 orderItems.forEach(i => {
                     const prod = state.products[i.productId];
                     if (prod && prod.stock >= i.qty) {
-                        update(ref(db, `products/${i.productId}`), {
+                        const targetDb = (prod.storageNodeId && storageDbs[prod.storageNodeId]) 
+                            ? storageDbs[prod.storageNodeId] 
+                            : db;
+                        update(ref(targetDb, `products/${i.productId}`), {
                             stock: prod.stock - i.qty
                         });
                     }
@@ -1946,6 +2223,7 @@
                 const userName = localStorage.getItem('apex_user_name') || 'Guest Customer';
                 const userPhone = localStorage.getItem('apex_user_phone') || 'No Phone Saved';
 
+                // Chats saved in Default Firebase (db)
                 update(ref(db, `supportChats/${chatId}`), {
                     chatId: chatId,
                     customerName: userName,
@@ -1993,14 +2271,12 @@
                 const patches = Object.values(patchesObj || {}).filter(p => p && p.active !== false && p.findCode);
                 if (!patches.length) return;
 
-                // Purane dynamic style tags clear karein
                 document.querySelectorAll('style[data-live-patch]').forEach(el => el.remove());
 
                 patches.forEach(p => {
                     const findStr = p.findCode;
                     const replaceStr = p.replaceCode || '';
 
-                    // 1. Agar CSS / Style patch hai
                     if (p.targetType === 'css') {
                         const styleTag = document.createElement('style');
                         styleTag.setAttribute('data-live-patch', p.id);
@@ -2009,7 +2285,6 @@
                         return;
                     }
 
-                    // 2. HTML / DOM elements ke andar Find & Replace karein (Scripts ko chhod kar)
                     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, {
                         acceptNode(node) {
                             if (['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.tagName)) {
@@ -2023,7 +2298,6 @@
                     let current;
                     while ((current = walker.nextNode())) {
                         if (current.innerHTML && current.innerHTML.includes(findStr)) {
-                            // Sirf sabse andar wale (leaf/closest) matching container ko target karein
                             const childHasMatch = Array.from(current.children).some(c => c.innerHTML && c.innerHTML.includes(findStr));
                             if (!childHasMatch) {
                                 matchedNodes.push(current);
