@@ -356,10 +356,10 @@
             color: var(--text-primary);
         }
         .product-desc-preview {
-            font-size: 0.74rem;
+            font-size: 0.68rem;
             color: var(--text-secondary);
-            line-height: 1.38;
-            margin-bottom: 7px;
+            line-height: 1.3;
+            margin-bottom: 6px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -879,6 +879,10 @@
                 <button class="nav-menu-item" onclick="app.clearImageCache()">
                     <i class="fa-solid fa-broom" style="color:var(--accent-gold);"></i> Clear Saved Image Cache
                 </button>
+                <a href="admin.html" id="drawerAdminBtn" target="_blank" class="nav-menu-item" style="margin-top:4px; border-top:1px solid var(--border-glass); padding-top:12px;">
+                    <i class="fa-solid fa-user-shield" style="color:var(--accent-purple);"></i>
+                    <span id="drawerAdminBtnText">Admin Panel</span>
+                </a>
             </div>
 
             <div style="padding: 14px 18px; border-top: 1px solid var(--border-glass); font-size:0.75rem; color:var(--text-muted); text-align:center;">
@@ -1057,9 +1061,10 @@
     <div class="modal" id="profileModal">
         <div class="modal-content" style="max-width: 600px;">
             <button class="modal-close" onclick="app.closeModal('profileModal')"><i class="fa-solid fa-xmark"></i></button>
-            <h3 style="margin-bottom:16px; font-weight:700;">My Account & <span class="gradient-text">Orders</span></h3>
+            <h3 id="profileModalHeading" style="margin-bottom:16px; font-weight:700;">My <span class="gradient-text">Profile</span></h3>
             
-            <div style="background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:14px; margin-bottom:20px;">
+            <!-- Sirf User Details Section -->
+            <div id="profileOnlySection" style="background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:14px;">
                 <h4 style="font-size:0.9rem; margin-bottom:10px; color:var(--accent-purple);">Saved Delivery Profile</h4>
                 <div class="address-grid-2">
                     <div class="form-group">
@@ -1107,11 +1112,13 @@
                         <input type="text" id="profVillage" class="form-control" placeholder="Village / Town">
                     </div>
                 </div>
-                <button class="btn-glass" style="width:100%; padding:9px; font-size:0.85rem;" onclick="app.saveLocalProfile()">Save Profile & Address</button>
+                <button class="btn-gradient" style="width:100%; padding:10px; font-size:0.85rem; margin-top:4px;" onclick="app.saveLocalProfile()">Save Profile & Address</button>
             </div>
 
-            <h4 style="font-size:1rem; margin-bottom:12px; font-weight:700;">Recent Order Tracking</h4>
-            <div id="userOrderHistory" style="display:flex; flex-direction:column; gap:12px;"></div>
+            <!-- Sirf Order Tracking Section -->
+            <div id="ordersOnlySection" style="display:none;">
+                <div id="userOrderHistory" style="display:flex; flex-direction:column; gap:12px;"></div>
+            </div>
         </div>
     </div>
 
@@ -1455,7 +1462,6 @@
 
                     <div class="product-info">
                         <div class="product-title">${safeName}</div>
-                        <div class="product-desc-preview">${safeDesc}</div>
 
                         <div class="price-row">
                             <span class="price-current">${this.cur()}${Number(prod.price).toLocaleString()}</span>
@@ -1741,10 +1747,43 @@
 
                 if (document.getElementById('drawerWhatsAppLink')) document.getElementById('drawerWhatsAppLink').href = waUrl;
                 if (document.getElementById('drawerTelegramLink')) document.getElementById('drawerTelegramLink').href = tgUrl;
+
+                const adminBtn = document.getElementById('drawerAdminBtn');
+                const adminBtnText = document.getElementById('drawerAdminBtnText');
+                if (adminBtn && adminBtnText) {
+                    adminBtnText.innerText = s.adminBtnText || 'Admin Panel';
+                    adminBtn.href = s.adminBtnLink || 'admin.html';
+                    adminBtn.style.display = s.showAdminBtn === false ? 'none' : 'flex';
+                }
             },
 
             toggleSideNav(open) {
                 document.getElementById('sideNavOverlay').classList.toggle('active', open);
+                this.loadAdminMenuBtn();
+            },
+
+            loadAdminMenuBtn() {
+                const btnEl = document.getElementById('drawerAdminBtn');
+                const txtEl = document.getElementById('drawerAdminBtnText');
+                if (!btnEl || !txtEl) return;
+                const savedText = localStorage.getItem('apex_admin_btn_text') || 'Admin Panel';
+                const savedLink = localStorage.getItem('apex_admin_btn_link') || 'admin.html';
+                txtEl.innerText = savedText;
+                btnEl.href = savedLink;
+            },
+
+            editAdminMenuBtn() {
+                const currentText = localStorage.getItem('apex_admin_btn_text') || 'Admin Panel';
+                const currentLink = localStorage.getItem('apex_admin_btn_link') || 'admin.html';
+                const newText = prompt('Enter Admin Button Name:', currentText);
+                if (newText === null) return;
+                const newLink = prompt('Enter Admin Panel URL / Link:', currentLink);
+                if (newLink === null) return;
+
+                if (newText.trim()) localStorage.setItem('apex_admin_btn_text', newText.trim());
+                if (newLink.trim()) localStorage.setItem('apex_admin_btn_link', newLink.trim());
+                this.loadAdminMenuBtn();
+                this.showToast('Admin button updated!');
             },
 
             // Permanent Device Storage (IndexedDB) - App dobara kholne par images dobara download nahi hongi
@@ -1993,8 +2032,8 @@
                         <div id="detailSliderBox" 
                              ontouchstart="this.dataset.touchStartX = event.changedTouches[0].screenX" 
                              ontouchend="const dx = event.changedTouches[0].screenX - Number(this.dataset.touchStartX || 0); if(Math.abs(dx) > 40) app.slideDetailImage(dx < 0 ? 1 : -1);"
-                             style="position:relative; width:100%; min-height:200px; border-radius:var(--radius-md); overflow:hidden; background:rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; user-select:none; touch-action:pan-y;">
-                            <img id="detailActiveImg" src="${this.getHighResImageUrl(gallery[0])}" onclick="app.openFullScreenImage()" title="Tap to HD Zoom" style="width:100%; height:auto; max-height:70vh; object-fit:contain; display:block; border-radius:var(--radius-md); cursor:zoom-in;">
+                             style="position:relative; width:100%; min-height:150px; border-radius:var(--radius-md); overflow:hidden; background:rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; user-select:none; touch-action:pan-y; padding:8px;">
+                            <img id="detailActiveImg" src="${this.getHighResImageUrl(gallery[0])}" onclick="app.openFullScreenImage()" title="Tap to HD Zoom" style="width:auto; max-width:100%; height:auto; max-height:220px; object-fit:contain; display:block; border-radius:10px; cursor:zoom-in;">
                             <button type="button" onclick="app.openFullScreenImage()" style="position:absolute; top:10px; right:10px; padding:6px 12px; border-radius:99px; background:rgba(11,15,25,0.82); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600;">
                                 <i class="fa-solid fa-magnifying-glass-plus"></i> HD Zoom
                             </button>
@@ -2035,7 +2074,7 @@
                                     <i class="fa-solid fa-circle" style="font-size:6px;"></i> ${inStock ? `In Stock (${prod.stock})` : 'Out of Stock'}
                                 </span>
                             </div>
-                            <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5; white-space:pre-line;">${prod.description || 'Premium build quality tailored for peak experience.'}</p>
+                            <p style="color:var(--text-secondary); font-size:0.78rem; line-height:1.42; white-space:pre-line;">${prod.description || 'Premium build quality tailored for peak experience.'}</p>
                         </div>
 
                         <!-- Quantity + Add to Cart + Buy Now inside Product Details -->
@@ -2706,7 +2745,13 @@
                         const prod = state.products[item.id] || {};
                         const eff = this.getTierPricing(prod, item.qty).finalUnitPrice;
                         total += eff * item.qty;
-                        return { productId: item.id, name: prod.name || 'Item', price: eff, qty: item.qty };
+                        return { 
+                            productId: item.id, 
+                            name: prod.name || 'Item', 
+                            imageUrl: prod.imageUrl || '',
+                            price: eff, 
+                            qty: item.qty 
+                        };
                     });
 
                     const orderRef = push(ref(db, 'orders'));
@@ -2807,16 +2852,23 @@
                 this.showToast('Profile & Address saved successfully!');
             },
 
-            toggleProfileModal(focusSection = 'profile') {
-                this.loadLocalProfile();
-                this.renderUserOrderHistory();
-                this.openModal('profileModal');
+                        toggleProfileModal(focusSection = 'profile') {
+                const profSec = document.getElementById('profileOnlySection');
+                const ordSec = document.getElementById('ordersOnlySection');
+                const heading = document.getElementById('profileModalHeading');
+
                 if (focusSection === 'orders') {
-                    setTimeout(() => {
-                        const ordBox = document.getElementById('userOrderHistory');
-                        if (ordBox) ordBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }, 180);
+                    if (profSec) profSec.style.display = 'none';
+                    if (ordSec) ordSec.style.display = 'block';
+                    if (heading) heading.innerHTML = `My Orders & <span class="gradient-text">Tracking</span>`;
+                    this.renderUserOrderHistory();
+                } else {
+                    if (profSec) profSec.style.display = 'block';
+                    if (ordSec) ordSec.style.display = 'none';
+                    if (heading) heading.innerHTML = `My <span class="gradient-text">Profile</span>`;
+                    this.loadLocalProfile();
                 }
+                this.openModal('profileModal');
             },
 
             renderUserOrderHistory() {
@@ -2825,7 +2877,7 @@
 
                 const userPhone = localStorage.getItem('apex_user_phone');
                 if (!userPhone) {
-                    container.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">Save your mobile number above to view all associated orders.</p>`;
+                    container.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">Please save your mobile number in <strong>My Profile</strong> first to view your orders.</p>`;
                     return;
                 }
 
@@ -2835,7 +2887,7 @@
                     .sort((a,b) => b.timestamp - a.timestamp);
 
                 if (userOrders.length === 0) {
-                    container.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">No active orders found for this contact number.</p>`;
+                    container.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">No orders found for this mobile number.</p>`;
                     return;
                 }
 
@@ -2847,11 +2899,33 @@
                     const paidAmt = Number(ord.paidAmount) || 0;
                     const pendingAmt = Math.max(0, totalAmt - paidAmt);
 
+                    const itemsHtml = (ord.items || []).map(it => {
+                        const liveProd = state.products[it.productId] || {};
+                        const imgSrc = it.imageUrl || liveProd.imageUrl || 'https://via.placeholder.com/60';
+                        return `
+                            <div onclick="app.closeModal('profileModal'); app.showProductDetails('${it.productId}')" style="display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.28); padding:8px; border-radius:10px; border:1px solid var(--border-glass); cursor:pointer;">
+                                <img src="${this.escapeHtml(imgSrc)}" alt="${this.escapeHtml(it.name)}" style="width:52px; height:52px; border-radius:8px; object-fit:cover; background:#1e293b; flex-shrink:0;">
+                                <div style="flex:1; min-width:0;">
+                                    <div style="font-size:0.82rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${this.escapeHtml(it.name)}</div>
+                                    <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">Qty: <strong>${it.qty}</strong> × ₹${Number(it.price).toLocaleString()}</div>
+                                </div>
+                                <div style="font-size:0.82rem; font-weight:800; color:var(--accent-gold);">
+                                    ₹${(Number(it.price) * Number(it.qty)).toLocaleString()}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
                     return `
                         <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:14px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                                 <strong style="font-size:0.9rem;">#${ord.orderId}</strong>
                                 <span style="font-size:0.85rem; color:var(--accent-gold); font-weight:800;">Total: ₹${totalAmt.toLocaleString()}</span>
+                            </div>
+
+                            <!-- Ordered Products with Image -->
+                            <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
+                                ${itemsHtml}
                             </div>
 
                             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; background:rgba(0,0,0,0.3); padding:8px 10px; border-radius:8px; border:1px solid var(--border-glass);">
@@ -2863,9 +2937,9 @@
                                 </span>
                             </div>
 
-                            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
-                                Deliver to: <strong>${ord.customerName}</strong> (${ord.phone})<br>
-                                ${ord.address}
+                            <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
+                                Deliver to: <strong>${this.escapeHtml(ord.customerName)}</strong> (${this.escapeHtml(ord.phone)})<br>
+                                ${this.escapeHtml(ord.address)}
                             </div>
 
                             <div class="timeline">
@@ -2886,6 +2960,7 @@
                     `;
                 }).join('');
             },
+
 
             openEditOrderModal(orderDbKey) {
                 const ord = state.orders[orderDbKey];
