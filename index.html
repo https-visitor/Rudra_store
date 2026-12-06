@@ -14,7 +14,7 @@
     <style>
         :root {
             --bg-main: #0b0f19;
-            --bg-card: rgba(18, 24, 38, 0.7);
+            --bg-card: rgba(18, 24, 38, 0.75);
             --bg-glass: rgba(255, 255, 255, 0.04);
             --border-glass: rgba(255, 255, 255, 0.08);
             --border-glass-glow: rgba(168, 85, 247, 0.35);
@@ -108,22 +108,22 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(11, 15, 25, 0.82);
+            background: rgba(11, 15, 25, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-glass);
-            padding: 12px 20px;
+            padding: 12px 16px;
         }
         .nav-container {
-            max-width: 1300px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px;
         }
         .logo {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 800;
             letter-spacing: -0.5px;
             cursor: pointer;
@@ -134,17 +134,17 @@
         }
         .search-box {
             flex: 1;
-            max-width: 460px;
+            max-width: 440px;
             position: relative;
         }
         .search-box input {
             width: 100%;
-            background: rgba(18, 24, 38, 0.8);
+            background: rgba(18, 24, 38, 0.85);
             border: 1px solid var(--border-glass);
-            padding: 10px 16px 10px 42px;
+            padding: 9px 16px 9px 40px;
             border-radius: 99px;
             color: var(--text-primary);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             outline: none;
             transition: var(--transition);
         }
@@ -154,7 +154,7 @@
         }
         .search-box i {
             position: absolute;
-            left: 15px;
+            left: 14px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
@@ -162,15 +162,15 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .icon-btn {
             position: relative;
             background: var(--bg-glass);
             border: 1px solid var(--border-glass);
             color: var(--text-primary);
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -189,7 +189,7 @@
             right: -4px;
             background: #ef4444;
             color: white;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             height: 18px;
             min-width: 18px;
@@ -201,22 +201,22 @@
         }
 
         .category-wrapper {
-            max-width: 1300px;
-            margin: 16px auto 0;
-            padding: 0 20px;
+            max-width: 1100px;
+            margin: 12px auto 0;
+            padding: 0 4px;
             display: flex;
-            gap: 10px;
+            gap: 8px;
             overflow-x: auto;
             scrollbar-width: none;
         }
         .category-wrapper::-webkit-scrollbar { display: none; }
         .cat-chip {
-            padding: 8px 18px;
+            padding: 7px 16px;
             border-radius: 99px;
             background: rgba(18, 24, 38, 0.6);
             border: 1px solid var(--border-glass);
             color: var(--text-secondary);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
@@ -229,23 +229,24 @@
         }
 
         .main-container {
-            max-width: 1300px;
+            max-width: 960px;
             width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
+            margin: 16px auto;
+            padding: 0 12px;
             flex: 1;
         }
 
+        /* 1 Line Me 2 Products Grid (Screen par 4 products ek bar me) */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            gap: 12px;
         }
         @media (min-width: 768px) {
-            .product-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-        }
-        @media (min-width: 1024px) {
-            .product-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
         }
 
         .product-card {
@@ -258,18 +259,23 @@
             backdrop-filter: blur(12px);
             transition: var(--transition);
             position: relative;
+            cursor: pointer;
+            animation: cardFadeIn 0.28s ease forwards;
+        }
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .product-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             border-color: var(--border-glass-glow);
             box-shadow: var(--shadow-glow);
         }
         .product-img-wrap {
             position: relative;
             width: 100%;
-            padding-top: 85%;
-            background: transparent;
-            cursor: pointer;
+            padding-top: 95%;
+            background: rgba(15, 23, 42, 0.6);
             overflow: hidden;
         }
         .product-img-wrap img {
@@ -282,83 +288,181 @@
             transition: transform 0.4s ease;
         }
         .product-card:hover .product-img-wrap img {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
-        .badge-discount {
+        .img-shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(168,85,247,0.14) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: shimmerLoad 1.3s infinite;
+        }
+        @keyframes shimmerLoad {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .mall-badge {
             position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(239, 68, 68, 0.9);
-            color: white;
+            bottom: 8px;
+            left: 8px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.45);
+        }
+        .discount-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #10b981;
             font-size: 0.7rem;
             font-weight: 700;
-            padding: 3px 8px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            width: fit-content;
+            margin-bottom: 7px;
+        }
+        .rating-pill-green {
+            background: #059669;
+            color: #fff;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 2px 8px;
             border-radius: 99px;
-            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
         }
         .product-info {
-            padding: 10px;
+            padding: 10px 11px 12px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
-        .product-category {
-            font-size: 0.65rem;
-            color: var(--accent-purple);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 2px;
-        }
         .product-title {
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 5px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 3px;
             display: -webkit-box;
             -webkit-line-clamp: 1;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            height: 1.25rem;
-            cursor: pointer;
-        }
-        .product-title:hover {
-            color: var(--accent-purple);
+            color: var(--text-primary);
         }
         .product-desc-preview {
             font-size: 0.74rem;
             color: var(--text-secondary);
-            line-height: 1.4;
-            margin-bottom: 8px;
-            white-space: pre-line;
-            word-break: break-word;
-            cursor: pointer;
+            line-height: 1.38;
+            margin-bottom: 7px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .price-row {
             display: flex;
             align-items: baseline;
-            gap: 6px;
+            flex-wrap: wrap;
+            gap: 5px;
             margin-bottom: 6px;
         }
         .price-current {
-            font-size: 1rem;
+            font-size: 1.08rem;
             font-weight: 800;
             color: var(--text-primary);
         }
         .price-original {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             text-decoration: line-through;
         }
         .stock-tag {
             font-size: 0.7rem;
             font-weight: 600;
-            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 5px;
         }
         .stock-tag.in { color: var(--accent-green); }
         .stock-tag.out { color: var(--accent-red); }
+
+        /* Scroll Sentinel Loader */
+        #scrollBatchSentinel {
+            width: 100%;
+            padding: 22px 10px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Left Navigation Drawer Styles */
+        .side-nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 1050;
+            visibility: hidden;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .side-nav-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .side-nav-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            max-width: 82vw;
+            height: 100%;
+            background: #0f172a;
+            border-right: 1px solid var(--border-glass);
+            z-index: 1051;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .side-nav-overlay.active .side-nav-drawer {
+            transform: translateX(0);
+        }
+        .nav-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            text-decoration: none;
+        }
+        .nav-menu-item:hover {
+            background: rgba(168, 85, 247, 0.14);
+            border-color: rgba(168, 85, 247, 0.35);
+            color: #fff;
+        }
+        .nav-menu-item i {
+            width: 22px;
+            text-align: center;
+            color: var(--accent-purple);
+            font-size: 1rem;
+        }
 
         /* Slide-Over Shopping Cart */
         .cart-overlay {
@@ -381,7 +485,7 @@
             right: 0;
             width: 100%;
             max-width: 420px;
-            height: 100%;
+            height: 100dvh;
             background: #0f172a;
             border-left: 1px solid var(--border-glass);
             z-index: 1001;
@@ -486,7 +590,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 14px;
             opacity: 0;
             pointer-events: none;
             transition: var(--transition);
@@ -503,49 +607,69 @@
             max-width: 520px;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 24px;
+            padding: 22px;
             position: relative;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
         .modal-close {
             position: absolute;
-            top: 18px;
-            right: 18px;
-            background: none;
-            border: none;
+            top: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-glass);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             color: var(--text-muted);
-            font-size: 1.2rem;
+            font-size: 1rem;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
         }
         .modal-close:hover { color: white; }
 
         /* Form Controls */
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .form-group label {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-secondary);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
         .form-control {
             width: 100%;
-            background: rgba(255, 255, 255, 0.04);
+            background: #162033;
             border: 1px solid var(--border-glass);
             border-radius: 10px;
-            padding: 10px 14px;
+            padding: 10px 12px;
             color: white;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             outline: none;
             transition: var(--transition);
         }
+        .form-control option {
+            background: #0f172a;
+            color: #fff;
+        }
         .form-control:focus {
             border-color: var(--accent-purple);
-            background: rgba(255, 255, 255, 0.07);
+            background: #1c2841;
         }
-        textarea.form-control { resize: vertical; min-height: 70px; }
+        textarea.form-control { resize: vertical; min-height: 64px; }
+
+        .address-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 440px) {
+            .address-grid-2 { grid-template-columns: 1fr; gap: 0; }
+        }
 
         /* Toast Container */
         #toastContainer {
@@ -627,7 +751,7 @@
             color: #000;
         }
         .step-label {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
             font-weight: 600;
         }
@@ -717,17 +841,68 @@
     <!-- Top Promo Banner -->
     <div id="topBanner">🚀 Special Launch Sale: Use code APEXNEW for complimentary fast shipping!</div>
 
+    <!-- Left Navigation Sidebar Drawer -->
+    <div class="side-nav-overlay" id="sideNavOverlay" onclick="if(event.target===this) app.toggleSideNav(false)">
+        <div class="side-nav-drawer">
+            <div style="padding: 18px 20px; border-bottom: 1px solid var(--border-glass); display:flex; align-items:center; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:1.15rem;">
+                    <i class="fa-solid fa-bolt gradient-text"></i>
+                    <span class="gradient-text" id="drawerStoreName">RUDRA STORE</span>
+                </div>
+                <button class="btn-glass" style="width:32px; height:32px; border-radius:50%;" onclick="app.toggleSideNav(false)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div style="padding: 14px; display:flex; flex-direction:column; gap:6px; flex:1; overflow-y:auto;">
+                <button class="nav-menu-item" onclick="app.toggleSideNav(false); app.resetFilters();">
+                    <i class="fa-solid fa-house"></i> Home Store
+                </button>
+                <button class="nav-menu-item" onclick="app.toggleSideNav(false); app.toggleProfileModal('profile');">
+                    <i class="fa-regular fa-user"></i> My Profile & Saved Address
+                </button>
+                <button class="nav-menu-item" onclick="app.toggleSideNav(false); app.toggleProfileModal('orders');">
+                    <i class="fa-solid fa-box-open"></i> My Orders & Tracking
+                </button>
+                <button class="nav-menu-item" onclick="app.toggleSideNav(false); app.toggleCart(true);">
+                    <i class="fa-solid fa-bag-shopping"></i> My Shopping Bag
+                </button>
+                <button class="nav-menu-item" onclick="app.toggleSideNav(false); app.openLiveChatModal();">
+                    <i class="fa-solid fa-headset"></i> Customer Service (Live Chat)
+                </button>
+                <a href="#" id="drawerWhatsAppLink" target="_blank" class="nav-menu-item">
+                    <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp Support
+                </a>
+                <a href="#" id="drawerTelegramLink" target="_blank" class="nav-menu-item">
+                    <i class="fa-brands fa-telegram" style="color:#0088cc;"></i> Telegram Channel
+                </a>
+                <button class="nav-menu-item" onclick="app.clearImageCache()">
+                    <i class="fa-solid fa-broom" style="color:var(--accent-gold);"></i> Clear Saved Image Cache
+                </button>
+            </div>
+
+            <div style="padding: 14px 18px; border-top: 1px solid var(--border-glass); font-size:0.75rem; color:var(--text-muted); text-align:center;">
+                Smart 4-Item Batch Loader + Cache ⚡
+            </div>
+        </div>
+    </div>
+
     <!-- Header Navigation -->
     <header>
         <div class="nav-container">
-            <div class="logo" onclick="app.resetFilters()">
-                <i class="fa-solid fa-bolt gradient-text"></i>
-                <span id="storeLogoName" class="gradient-text">RUDRA STORE</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="icon-btn" onclick="app.toggleSideNav(true)" title="Open Menu" style="width:38px; height:38px; border-radius:10px;">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="logo" onclick="app.resetFilters()">
+                    <i class="fa-solid fa-bolt gradient-text"></i>
+                    <span id="storeLogoName" class="gradient-text">RUDRA STORE</span>
+                </div>
             </div>
 
             <div class="search-box" id="mainSearchBox">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search premium electronics, fashion..." oninput="app.handleSearch(this.value)">
+                <input type="text" id="searchInput" placeholder="Search products..." oninput="app.handleSearch(this.value)">
             </div>
 
             <div class="header-actions">
@@ -753,10 +928,13 @@
         </div>
     </header>
 
-    <!-- Main Store Front View -->
+    <!-- Main Store Front View (2x2 = 4 Products per Screen Batch) -->
     <main class="main-container">
         <div class="product-grid" id="productGrid">
-            <!-- Products injected dynamically from Multi-Firebase Storage -->
+            <!-- Products injected 1-by-1 in batches of 4 -->
+        </div>
+        <div id="scrollBatchSentinel">
+            <i class="fa-solid fa-spinner fa-spin" style="color:var(--accent-purple);"></i> Loading products...
         </div>
     </main>
 
@@ -784,7 +962,7 @@
         </div>
     </div>
 
-    <!-- Product Details Modal (Images, Analytics, Reviews) -->
+    <!-- Product Details Modal (Add to Cart & Buy Now inside details) -->
     <div class="modal" id="productDetailModal">
         <div class="modal-content" style="max-width: 650px;">
             <button class="modal-close" onclick="app.closeModal('productDetailModal')"><i class="fa-solid fa-xmark"></i></button>
@@ -792,24 +970,67 @@
         </div>
     </div>
 
-    <!-- Checkout Modal -->
+    <!-- Checkout Modal with Country, All States, All Districts, Post, Village, Pin Code -->
     <div class="modal" id="checkoutModal">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 550px;">
             <button class="modal-close" onclick="app.closeModal('checkoutModal')"><i class="fa-solid fa-xmark"></i></button>
-            <h3 style="margin-bottom:16px; font-weight:700;">Fast Express <span class="gradient-text">Checkout</span></h3>
+            <h3 style="margin-bottom:14px; font-weight:700;">Fast Express <span class="gradient-text">Checkout</span></h3>
             <form id="checkoutForm" onsubmit="event.preventDefault(); app.submitOrder();">
-                <div class="form-group">
-                    <label>Full Name *</label>
-                    <input type="text" id="chkName" class="form-control" required placeholder="John Doe">
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="chkName" class="form-control" required placeholder="Enter Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Mobile Number *</label>
+                        <input type="tel" id="chkPhone" class="form-control" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>WhatsApp Contact Number *</label>
-                    <input type="tel" id="chkPhone" class="form-control" required placeholder="e.g. 9876543210">
+
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>Select Country *</label>
+                        <select id="chkCountry" class="form-control" required>
+                            <option value="India" selected>India</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select State *</label>
+                        <select id="chkState" class="form-control" required onchange="app.populateDistricts('chkState', 'chkDistrict')">
+                            <option value="">-- Select State --</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Complete Delivery Address *</label>
-                    <textarea id="chkAddress" class="form-control" required placeholder="House/Flat No, Landmark, City, State, Pincode"></textarea>
+
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>Select District *</label>
+                        <select id="chkDistrict" class="form-control" required>
+                            <option value="">-- Select State First --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pin Code *</label>
+                        <input type="text" id="chkPincode" class="form-control" required maxlength="6" pattern="[0-9]{6}" placeholder="6-Digit Pin Code">
+                    </div>
                 </div>
+
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>Post Office Name *</label>
+                        <input type="text" id="chkPost" class="form-control" required placeholder="Enter Post Office">
+                    </div>
+                    <div class="form-group">
+                        <label>Village / Town / Mohalla Name *</label>
+                        <input type="text" id="chkVillage" class="form-control" required placeholder="Enter Village or Town">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>House No / Landmark (Optional)</label>
+                    <input type="text" id="chkLandmark" class="form-control" placeholder="Near School, Temple, House No...">
+                </div>
+
                 <div class="form-group">
                     <label>Payment Method</label>
                     <select id="chkPayment" class="form-control">
@@ -818,14 +1039,14 @@
                     </select>
                 </div>
 
-                <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:10px; margin-bottom:16px;">
-                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:10px; margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between;">
                         <span style="color:var(--text-secondary); font-size:0.85rem;">Grand Total Payable:</span>
                         <span id="chkGrandTotal" style="font-weight:800;" class="gradient-text">₹0</span>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-gradient" style="width:100%; padding:12px; font-size:0.95rem;">
+                <button type="submit" id="chkSubmitBtn" class="btn-gradient" style="width:100%; padding:12px; font-size:0.95rem;">
                     Confirm & Place Order <i class="fa-solid fa-circle-check"></i>
                 </button>
             </form>
@@ -839,8 +1060,8 @@
             <h3 style="margin-bottom:16px; font-weight:700;">My Account & <span class="gradient-text">Orders</span></h3>
             
             <div style="background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:14px; margin-bottom:20px;">
-                <h4 style="font-size:0.9rem; margin-bottom:10px; color:var(--accent-purple);">Local Saved Details</h4>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <h4 style="font-size:0.9rem; margin-bottom:10px; color:var(--accent-purple);">Saved Delivery Profile</h4>
+                <div class="address-grid-2">
                     <div class="form-group">
                         <label>Name</label>
                         <input type="text" id="profName" class="form-control" placeholder="Name">
@@ -850,11 +1071,43 @@
                         <input type="tel" id="profPhone" class="form-control" placeholder="Phone">
                     </div>
                 </div>
-                <div class="form-group">
-                    <label>Shipping Address</label>
-                    <textarea id="profAddress" class="form-control" rows="2" placeholder="Address"></textarea>
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select id="profCountry" class="form-control">
+                            <option value="India" selected>India</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <select id="profState" class="form-control" onchange="app.populateDistricts('profState', 'profDistrict')">
+                            <option value="">-- Select State --</option>
+                        </select>
+                    </div>
                 </div>
-                <button class="btn-glass" style="width:100%; padding:8px; font-size:0.85rem;" onclick="app.saveLocalProfile()">Update Local Profile</button>
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>District</label>
+                        <select id="profDistrict" class="form-control">
+                            <option value="">-- Select State First --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pin Code</label>
+                        <input type="text" id="profPincode" class="form-control" maxlength="6" placeholder="Pin Code">
+                    </div>
+                </div>
+                <div class="address-grid-2">
+                    <div class="form-group">
+                        <label>Post Office</label>
+                        <input type="text" id="profPost" class="form-control" placeholder="Post Office">
+                    </div>
+                    <div class="form-group">
+                        <label>Village / Town</label>
+                        <input type="text" id="profVillage" class="form-control" placeholder="Village / Town">
+                    </div>
+                </div>
+                <button class="btn-glass" style="width:100%; padding:9px; font-size:0.85rem;" onclick="app.saveLocalProfile()">Save Profile & Address</button>
             </div>
 
             <h4 style="font-size:1rem; margin-bottom:12px; font-weight:700;">Recent Order Tracking</h4>
@@ -862,7 +1115,7 @@
         </div>
     </div>
 
-    <!-- Order Update Modal (Address/Phone before packed) -->
+    <!-- Order Update Modal -->
     <div class="modal" id="editOrderModal">
         <div class="modal-content">
             <button class="modal-close" onclick="app.closeModal('editOrderModal')"><i class="fa-solid fa-xmark"></i></button>
@@ -877,7 +1130,7 @@
                 <input type="text" id="editOrderPhone" class="form-control">
             </div>
             <div class="form-group">
-                <label>Delivery Address</label>
+                <label>Complete Delivery Address</label>
                 <textarea id="editOrderAddress" class="form-control" rows="3"></textarea>
             </div>
             <button class="btn-gradient" style="width:100%; padding:10px;" onclick="app.submitOrderUpdate()">Save Changes</button>
@@ -943,7 +1196,6 @@
          onclick="if(event.target===this || event.target.id==='fsZoomStage') app.closeFullScreenImage()"
          style="position:fixed; inset:0; background:rgba(5, 8, 16, 0.97); backdrop-filter:blur(14px); z-index:99999; display:none; align-items:center; justify-content:center; flex-direction:column; user-select:none; overflow:hidden; touch-action:none;">
         
-        <!-- Top Controls Bar -->
         <div style="position:fixed; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; z-index:20; pointer-events:none;">
             <span id="fullScreenImgCounter" style="pointer-events:auto; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.8rem; font-weight:700; padding:6px 14px; border-radius:99px;">
                 1 / 1
@@ -972,7 +1224,6 @@
             <i class="fa-solid fa-chevron-left"></i>
         </button>
 
-        <!-- Interactive Zoom & Pan Container -->
         <div id="fsZoomStage" style="width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:zoom-in;">
             <img id="fullScreenImgTag" src="" decoding="sync" draggable="false"
                  style="max-width:95vw; max-height:85vh; object-fit:contain; border-radius:8px; transform-origin:center center; transition:transform 0.15s ease-out; image-rendering:high-quality; will-change:transform;">
@@ -992,8 +1243,8 @@
 
     <!-- Firebase v10 Modular SDK -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
-        import { getDatabase, ref, set, update, onValue, push } 
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getDatabase, ref, set, update, onValue, push, query, orderByKey, orderByChild, equalTo, startAfter, limitToFirst, get, runTransaction, off } 
                from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
 
         // Default Firebase (Stores all User Data, Orders, Reviews, Chats & Settings)
@@ -1010,14 +1261,51 @@
         const fbApp = initializeApp(firebaseConfig);
         const db = getDatabase(fbApp);
 
-        // Multiple Storage Firebase Connections (Runs simultaneously with Default Firebase)
+        // Complete India States & Districts Data
+        const INDIA_STATES_DISTRICTS = {
+            "Andhra Pradesh": ["Alluri Sitharama Raju","Anakapalli","Ananthapuramu","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],
+            "Arunachal Pradesh": ["Anjaw","Changlang","Dibang Valley","East Kameng","East Siang","Kamle","Kra Daadi","Kurung Kumey","Lepa Rada","Lohit","Longding","Lower Dibang Valley","Lower Siang","Lower Subansiri","Namsai","Pakke Kessang","Papum Pare","Shi Yomi","Siang","Tawang","Tirap","Upper Siang","Upper Subansiri","West Kameng","West Siang"],
+            "Assam": ["Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metropolitan","Karbi Anglong","Karimganj","Kokrajhar","Lakhimpur","Majuli","Morigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara-Mankachar","Tinsukia","Udalguri","West Karbi Anglong"],
+            "Bihar": ["Araria","Arwal","Aurangabad","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","East Champaran","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Purnia","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali","West Champaran"],
+            "Chhattisgarh": ["Balod","Baloda Bazar","Balrampur","Bastar","Bemetara","Bijapur","Bilaspur","Dantewada","Dhamtari","Durg","Gariaband","Gaurela-Pendra-Marwahi","Janjgir-Champa","Jashpur","Kabirdham","Kanker","Khairagarh-Chhuikhadan-Gandai","Kondagaon","Korba","Korea","Mahasamund","Manendragarh-Chirmiri-Bharatpur","Mohla-Manpur-Ambagarh Chowki","Mungeli","Narayanpur","Raigarh","Raipur","Rajnandgaon","Sakti","Sarangarh-Bilaigarh","Sukma","Surajpur","Surguja"],
+            "Goa": ["North Goa","South Goa"],
+            "Gujarat": ["Ahmedabad","Amreli","Anand","Aravalli","Banaskantha","Bharuch","Bhavnagar","Botad","Chhota Udaipur","Dahod","Dang","Devbhoomi Dwarka","Gandhinagar","Gir Somnath","Jamnagar","Junagadh","Kheda","Kutch","Mahisagar","Mehsana","Morbi","Narmada","Navsari","Panchmahal","Patan","Porbandar","Rajkot","Sabarkantha","Surat","Surendranagar","Tapi","Vadodara","Valsad"],
+            "Haryana": ["Ambala","Bhiwani","Charkhi Dadri","Faridabad","Fatehabad","Gurugram","Hisar","Jhajjar","Jind","Kaithal","Karnal","Kurukshetra","Mahendragarh","Nuh","Palwal","Panchkula","Panipat","Rewari","Rohtak","Sirsa","Sonipat","Yamunanagar"],
+            "Himachal Pradesh": ["Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu","Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"],
+            "Jharkhand": ["Bokaro","Chatra","Deoghar","Dhanbad","Dumka","East Singhbhum","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamtara","Khunti","Koderma","Latehar","Lohardaga","Pakur","Palamu","Ramgarh","Ranchi","Sahibganj","Seraikela Kharsawan","Simdega","West Singhbhum"],
+            "Karnataka": ["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapur","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"],
+            "Kerala": ["Alappuzha","Ernakulam","Idukki","Kannur","Kasaragod","Kollam","Kottayam","Kozhikode","Malappuram","Palakkad","Pathanamthitta","Thiruvananthapuram","Thrissur","Wayanad"],
+            "Madhya Pradesh": ["Agar Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Hoshangabad","Indore","Jabalpur","Jhabua","Katni","Khandwa","Khargone","Mandla","Mandsaur","Mauganj","Morena","Narsinghpur","Neemuch","Niwari","Pandhurna","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"],
+            "Maharashtra": ["Ahmednagar","Akola","Amravati","Aurangabad","Beed","Bhandara","Buldhana","Chandrapur","Dhule","Gadchiroli","Gondia","Hingoli","Jalgaon","Jalna","Kolhapur","Latur","Mumbai City","Mumbai Suburban","Nagpur","Nanded","Nandurbar","Nashik","Osmanabad","Palghar","Parbhani","Pune","Raigad","Ratnagiri","Sangli","Satara","Sindhudurg","Solapur","Thane","Wardha","Washim","Yavatmal"],
+            "Manipur": ["Bishnupur","Chandel","Churachandpur","Imphal East","Imphal West","Jiribam","Kakching","Kamjong","Kangpokpi","Noney","Pherzawl","Senapati","Tamenglong","Tengnoupal","Thoubal","Ukhrul"],
+            "Meghalaya": ["East Garo Hills","East Jaintia Hills","East Khasi Hills","Eastern West Khasi Hills","North Garo Hills","Ri Bhoi","South Garo Hills","South West Garo Hills","South West Khasi Hills","West Garo Hills","West Jaintia Hills","West Khasi Hills"],
+            "Mizoram": ["Aizawl","Champhai","Hnahthial","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saiha","Saitual","Serchhip"],
+            "Nagaland": ["Chümoukedima","Dimapur","Kiphire","Kohima","Longleng","Mokokchung","Mon","Niuland","Noklak","Peren","Phek","Shamator","Tseminyü","Tuensang","Wokha","Zünheboto"],
+            "Odisha": ["Angul","Balangir","Balasore","Bargarh","Bhadrak","Boudh","Cuttack","Deogarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghpur","Jajpur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Kendujhar","Khordha","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Subarnapur","Sundargarh"],
+            "Punjab": ["Amritsar","Barnala","Bathinda","Faridkot","Fatehgarh Sahib","Fazilka","Ferozepur","Gurdaspur","Hoshiarpur","Jalandhar","Kapurthala","Ludhiana","Malerkotla","Mansa","Moga","Mohali","Muktsar","Pathankot","Patiala","Rupnagar","Sangrur","Shaheed Bhagat Singh Nagar","Tarn Taran"],
+            "Rajasthan": ["Ajmer","Alwar","Anupgarh","Balotra","Banswara","Baran","Barmer","Beawar","Bharatpur","Bhilwara","Bikaner","Bundi","Chittorgarh","Churu","Dausa","Deeg","Dholpur","Didwana-Kuchaman","Dudu","Dungarpur","Gangapur City","Hanumangarh","Jaipur","Jaipur Rural","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Jodhpur Rural","Karauli","Kekri","Khairthal-Tijara","Kota","Kotputli-Behror","Nagaur","Neem Ka Thana","Pali","Phalodi","Pratapgarh","Rajsamand","Salumbar","Sanchore","Sawai Madhopur","Shahpura","Sikar","Sirohi","Sri Ganganagar","Tonk","Udaipur"],
+            "Sikkim": ["Gangtok","Gyalshing","Mangan","Namchi","Pakyong","Soreng"],
+            "Tamil Nadu": ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"],
+            "Telangana": ["Adilabad","Bhadradri Kothagudem","Hanamkonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Komaram Bheem","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal-Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],
+            "Tripura": ["Dhalai","Gomati","Khowai","North Tripura","Sepahijala","South Tripura","Unakoti","West Tripura"],
+            "Uttar Pradesh": ["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kheri","Kushinagar","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],
+            "Uttarakhand": ["Almora","Bageshwar","Chamoli","Champawat","Dehradun","Haridwar","Nainital","Pauri Garhwal","Pithoragarh","Rudraprayag","Tehri Garhwal","Udham Singh Nagar","Uttarkashi"],
+            "West Bengal": ["Alipurduar","Bankura","Birbhum","Cooch Behar","Dakshin Dinajpur","Darjeeling","Hooghly","Howrah","Jalpaiguri","Jhargram","Kalimpong","Kolkata","Malda","Murshidabad","Nadia","North 24 Parganas","Paschim Bardhaman","Paschim Medinipur","Purba Bardhaman","Purba Medinipur","Purulia","South 24 Parganas","Uttar Dinajpur"],
+            "Andaman and Nicobar Islands": ["Nicobar","North and Middle Andaman","South Andaman"],
+            "Chandigarh": ["Chandigarh"],
+            "Dadra and Nagar Haveli and Daman and Diu": ["Dadra and Nagar Haveli","Daman","Diu"],
+            "Delhi": ["Central Delhi","East Delhi","New Delhi","North Delhi","North East Delhi","North West Delhi","Shahdara","South Delhi","South East Delhi","South West Delhi","West Delhi"],
+            "Jammu and Kashmir": ["Anantnag","Bandipora","Baramulla","Budgam","Doda","Ganderbal","Jammu","Kathua","Kishtwar","Kulgam","Kupwara","Poonch","Pulwama","Rajouri","Ramban","Reasi","Samba","Shopian","Srinagar","Udhampur"],
+            "Ladakh": ["Kargil","Leh"],
+            "Lakshadweep": ["Lakshadweep"],
+            "Puducherry": ["Karaikal","Mahe","Puducherry","Yanam"]
+        };
+
+        // Multiple Storage Firebase Connections
         const storageDbs = {};
-        const storageListeners = {};
 
         window.state = {
             products: {},
-            productIndexes: {},
-            extraProducts: {},
             orders: {},
             reviews: {},
             blockedUsers: {},
@@ -1037,99 +1325,380 @@
         };
 
         const app = {
+            // Yaha se customize karein:
+            initialLoadCount: 6,
+            scrollLoadCount: 2,
+            isFirstLoadDone: false,
+            isFetchingBatch: false,
+            allSourcesExhausted: false,
+            productSources: [],
+            directBuyItem: null,
+            activeOrderRef: null,
+            activeChatRef: null,
+            searchTimer: null,
+
+            escapeHtml(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            },
+
+            cur() {
+                return state.settings?.currency || '₹';
+            },
+
             fsZoom: {
-                scale: 1,
-                x: 0,
-                y: 0,
-                isDragging: false,
-                startX: 0,
-                startY: 0,
-                initialPinchDist: 0,
-                initialScale: 1,
-                lastTap: 0
+                scale: 1, x: 0, y: 0, isDragging: false,
+                startX: 0, startY: 0, initialPinchDist: 0, initialScale: 1, lastTap: 0
             },
 
             init() {
+                this.populateStatesDropdown('chkState');
+                this.populateStatesDropdown('profState');
                 this.setupRealtimeListeners();
+                this.initBatchScrollObserver();
                 this.loadLocalProfile();
                 this.renderCart();
+                this.checkSharedProductUrl();
             },
 
-            rebuildMergedProducts() {
-                const merged = {};
-                // Legacy/Default products if any
-                Object.entries(state.productIndexes || {}).forEach(([id, val]) => {
-                    if (val && !val._isPointer) {
-                        merged[id] = val;
+            populateStatesDropdown(selectId) {
+                const sel = document.getElementById(selectId);
+                if (!sel) return;
+                const states = Object.keys(INDIA_STATES_DISTRICTS).sort();
+                sel.innerHTML = `<option value="">-- Select State --</option>` +
+                    states.map(st => `<option value="${st}">${st}</option>`).join('');
+            },
+
+            populateDistricts(stateSelectId, districtSelectId, preselectDistrict = '') {
+                const stateVal = document.getElementById(stateSelectId)?.value || '';
+                const distSel = document.getElementById(districtSelectId);
+                if (!distSel) return;
+
+                const districts = INDIA_STATES_DISTRICTS[stateVal] || [];
+                if (!districts.length) {
+                    distSel.innerHTML = `<option value="">-- Select State First --</option>`;
+                    return;
+                }
+
+                distSel.innerHTML = `<option value="">-- Select District --</option>` +
+                    districts.map(d => `<option value="${d}" ${d === preselectDistrict ? 'selected' : ''}>${d}</option>`).join('') +
+                    `<option value="Other" ${preselectDistrict === 'Other' ? 'selected' : ''}>Other District</option>`;
+            },
+
+            matchesActiveFilter(prod) {
+                if (!prod || prod._isPointer) return false;
+
+                if (state.activeCategory !== 'All') {
+                    if (state.activeCategory === 'Deals') {
+                        if (!(prod.originalPrice && ((prod.originalPrice - prod.price) / prod.originalPrice >= 0.3))) {
+                            return false;
+                        }
+                    } else if (!prod.category || prod.category.toLowerCase() !== state.activeCategory.toLowerCase()) {
+                        return false;
                     }
-                });
-                // Products from Multiple Extra Firebases
-                Object.values(state.extraProducts || {}).forEach(nodeProds => {
-                    Object.entries(nodeProds || {}).forEach(([id, prod]) => {
-                        merged[id] = prod;
-                    });
-                });
-                state.products = merged;
-                this.renderCategories();
-                this.renderProducts();
-                this.renderCart();
+                }
+
+                if (state.searchQuery.trim()) {
+                    const q = state.searchQuery.toLowerCase();
+                    const inName = (prod.name || '').toLowerCase().includes(q);
+                    const inDesc = (prod.description || '').toLowerCase().includes(q);
+                    if (!inName && !inDesc) return false;
+                }
+
+                return true;
+            },
+
+            createProductCardElement(prod) {
+                const blankPlaceholder = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+                const discount = prod.originalPrice && prod.originalPrice > prod.price 
+                    ? Math.round(((prod.originalPrice - prod.price) / prod.originalPrice) * 100) 
+                    : null;
+
+                const prodReviews = Object.values(state.reviews || {}).filter(r => r.productId === prod.id);
+                const avgRating = prodReviews.length 
+                    ? (prodReviews.reduce((acc, c) => acc + Number(c.rating), 0) / prodReviews.length).toFixed(1) 
+                    : "4.5";
+
+                const salesStats = this.getRealDeliveredSales(prod.id);
+                const totalBought = salesStats.year || prodReviews.length;
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.id = 'prod-card-' + prod.id;
+                card.onclick = () => this.showProductDetails(prod.id);
+
+                const safeName = this.escapeHtml(prod.name);
+                const safeDesc = this.escapeHtml(prod.description || 'Tap to view complete product details');
+                const safeCat = this.escapeHtml(prod.category || 'Verified');
+
+                card.innerHTML = `
+                    <div class="product-img-wrap img-shimmer">
+                        <img src="${blankPlaceholder}" data-src="${this.escapeHtml(prod.imageUrl || 'https://via.placeholder.com/400')}" alt="${safeName}" decoding="async">
+                        
+                        <div style="position:absolute; top:8px; right:8px; display:flex; gap:6px; z-index:3;">
+                            <button type="button" onclick="event.stopPropagation(); app.shareProduct('${prod.id}')" title="Share Product" style="width:28px; height:28px; border-radius:50%; background:rgba(11,15,25,0.78); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.72rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); app.openCardFullScreen('${prod.id}')" title="Zoom HD Image" style="width:28px; height:28px; border-radius:50%; background:rgba(11,15,25,0.78); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.72rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                        </div>
+
+                        <span class="mall-badge">
+                            <i class="fa-solid fa-circle-check"></i> ${safeCat}
+                        </span>
+                    </div>
+
+                    <div class="product-info">
+                        <div class="product-title">${safeName}</div>
+                        <div class="product-desc-preview">${safeDesc}</div>
+
+                        <div class="price-row">
+                            <span class="price-current">${this.cur()}${Number(prod.price).toLocaleString()}</span>
+                            ${prod.originalPrice ? `<span class="price-original">${this.cur()}${Number(prod.originalPrice).toLocaleString()}</span>` : ''}
+                            ${discount ? `<span style="color:#10b981; font-size:0.75rem; font-weight:800;">${discount}% off</span>` : ''}
+                        </div>
+
+                        ${discount ? `
+                            <div class="discount-pill">
+                                <span>Discount Applied</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        ` : ''}
+
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:auto;">
+                            <span class="rating-pill-green">
+                                ${avgRating} <i class="fa-solid fa-star" style="font-size:0.62rem;"></i>
+                            </span>
+                            <span style="font-size:0.72rem; color:var(--text-secondary); font-weight:600;">
+                                (${totalBought.toLocaleString()} Bought)
+                            </span>
+                            ${totalBought > 0 ? `<span style="font-size:0.68rem; color:#10b981; font-weight:700;"><i class="fa-solid fa-arrow-trend-up"></i> Trending</span>` : ''}
+                        </div>
+                    </div>
+                `;
+                return card;
+            },
+
+            // Download hote hi turant 1-1 product screen par show karein
+            upsertSingleProduct(id, prod) {
+                if (!prod || prod._isPointer) return;
+                prod.id = id;
+                state.products[id] = prod;
+
+                if (prod.category && prod.category.trim()) {
+                    const catName = prod.category.trim();
+                    const container = document.getElementById('categoryContainer');
+                    if (container && !Array.from(container.children).some(btn => btn.innerText.trim() === catName)) {
+                        const dealsBtn = Array.from(container.children).find(btn => btn.innerText.trim() === 'Deals');
+                        const chip = document.createElement('button');
+                        chip.className = `cat-chip ${state.activeCategory === catName ? 'active' : ''}`;
+                        chip.innerText = catName;
+                        chip.onclick = () => this.filterCategory(catName);
+                        if (dealsBtn) container.insertBefore(chip, dealsBtn);
+                        else container.appendChild(chip);
+                    }
+                }
+
+                const grid = document.getElementById('productGrid');
+                if (!grid) return;
+
+                const emptyBox = document.getElementById('emptyProductsMsg');
+                if (emptyBox) emptyBox.remove();
+
+                const existingCard = document.getElementById('prod-card-' + id);
+                if (!this.matchesActiveFilter(prod)) {
+                    if (existingCard) existingCard.remove();
+                    return;
+                }
+
+                const newCard = this.createProductCardElement(prod);
+                if (existingCard) {
+                    existingCard.replaceWith(newCard);
+                } else {
+                    grid.appendChild(newCard);
+                }
+
+                const imgEl = newCard.querySelector('img[data-src]');
+                if (imgEl) {
+                    if (!this.imgObserver) this.initLazyImageObserver();
+                    else this.imgObserver.observe(imgEl);
+                }
+            },
+
+            // Sirf 4 products ka 1 batch download karein, aur har product download hote hi turant screen par dikhayein
+            async loadNextProductBatch() {
+                if (this.isFetchingBatch || this.allSourcesExhausted) return;
+                this.isFetchingBatch = true;
+
+                const sentinel = document.getElementById('scrollBatchSentinel');
+                if (sentinel) {
+                    sentinel.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="color:var(--accent-purple);"></i> Loading 4 products...`;
+                }
+
+                const currentLimit = this.isFirstLoadDone ? this.scrollLoadCount : this.initialLoadCount;
+                let fetchedInThisBatch = 0;
+
+                for (const src of this.productSources) {
+                    if (src.done) continue;
+                    const needed = currentLimit - fetchedInThisBatch;
+                    if (needed <= 0) break;
+
+                    try {
+                        // Ek bar me sirf 'needed' (max 4) items hi Firebase se mangwayein
+                        const q = src.lastKey
+                            ? query(src.dbRef, orderByKey(), startAfter(src.lastKey), limitToFirst(needed))
+                            : query(src.dbRef, orderByKey(), limitToFirst(needed));
+
+                        const snap = await get(q);
+                        if (!snap.exists()) {
+                            src.done = true;
+                            continue;
+                        }
+
+                        const items = [];
+                        snap.forEach(childSnap => {
+                            items.push({ key: childSnap.key, val: childSnap.val() });
+                        });
+
+                        if (items.length < needed) {
+                            src.done = true;
+                        }
+
+                        // Ek-ek product ko turant UI par render karein
+                        for (const item of items) {
+                            src.lastKey = item.key;
+                            const val = item.val;
+                            if (val && !val._isPointer) {
+                                if (src.nodeId) val.storageNodeId = src.nodeId;
+                                this.upsertSingleProduct(item.key, val);
+                                fetchedInThisBatch++;
+                                // Browser ko frame paint karne ka mauka dein taki 1-1 product dikhta jaye
+                                await new Promise(r => requestAnimationFrame(r));
+                            }
+                        }
+                    } catch (err) {
+                        console.error('Batch fetch error:', err);
+                        src.done = true;
+                    }
+                }
+
+                this.isFetchingBatch = false;
+                if (fetchedInThisBatch > 0) {
+                    this.isFirstLoadDone = true;
+                    this.renderCart(); // Sync cart items once products load
+                }
+
+                const anyLeft = this.productSources.some(s => !s.done);
+                if (!anyLeft) {
+                    this.allSourcesExhausted = true;
+                    if (sentinel) {
+                        const totalCount = Object.keys(state.products).length;
+                        sentinel.innerHTML = totalCount > 0
+                            ? `<span style="color:var(--text-muted); font-size:0.75rem;">✓ All products loaded</span>`
+                            : `<div id="emptyProductsMsg" style="padding:30px; color:var(--text-muted);"><i class="fa-solid fa-box-open" style="font-size:2.5rem; margin-bottom:8px;"></i><p>No products available right now.</p></div>`;
+                    }
+                } else if (sentinel) {
+                    sentinel.innerHTML = `<span style="color:var(--text-muted); font-size:0.75rem;">Scroll down to load ${this.scrollLoadCount} more products ↓</span>`;
+                }
+            },
+
+            initBatchScrollObserver() {
+                const sentinel = document.getElementById('scrollBatchSentinel');
+                if (!sentinel) return;
+
+                const batchObs = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !this.isFetchingBatch && !this.allSourcesExhausted) {
+                        this.loadNextProductBatch();
+                    }
+                }, { rootMargin: '120px' });
+
+                batchObs.observe(sentinel);
             },
 
             syncStorageNodes(nodesObj) {
                 const nodes = nodesObj || {};
                 const activeIds = Object.keys(nodes);
+                let addedNewSource = false;
 
-                // Clean up removed nodes
-                Object.keys(storageDbs).forEach(nodeId => {
-                    if (!activeIds.includes(nodeId)) {
-                        if (storageListeners[nodeId]) storageListeners[nodeId]();
-                        delete storageListeners[nodeId];
-                        delete storageDbs[nodeId];
-                        delete state.extraProducts[nodeId];
-                    }
-                });
-
-                // Connect all active Extra Storage Firebases simultaneously
                 activeIds.forEach(nodeId => {
                     const node = nodes[nodeId];
                     if (!node || !node.config || !node.config.databaseURL) return;
 
                     if (!storageDbs[nodeId]) {
                         try {
-                            const extraApp = initializeApp(node.config, 'user_storage_node_' + nodeId);
+                            const appName = 'user_storage_node_' + nodeId;
+                            const existingApp = getApps().find(a => a.name === appName);
+                            const extraApp = existingApp || initializeApp(node.config, appName);
                             const extraDb = getDatabase(extraApp);
                             storageDbs[nodeId] = extraDb;
 
-                            storageListeners[nodeId] = onValue(ref(extraDb, 'products'), (snap) => {
-                                state.extraProducts[nodeId] = snap.val() || {};
-                                this.rebuildMergedProducts();
+                            this.productSources.push({
+                                id: nodeId,
+                                nodeId: nodeId,
+                                dbRef: ref(extraDb, 'products'),
+                                lastKey: null,
+                                done: false
                             });
+                            addedNewSource = true;
                         } catch (err) {
                             console.error('Storage node connection error:', err);
                         }
                     }
                 });
 
-                this.rebuildMergedProducts();
+                if (addedNewSource) {
+                    this.allSourcesExhausted = false;
+                    if ((document.getElementById('productGrid')?.children.length || 0) < this.initialLoadCount) {
+                        this.loadNextProductBatch();
+                    }
+                }
+            },
+
+            bindUserSpecificListeners() {
+                // 1. Bind Orders ONLY for current user's phone (Prevents leaking all customers' data)
+                if (this.activeOrderRef) off(this.activeOrderRef);
+                const userPhone = (localStorage.getItem('apex_user_phone') || '').trim();
+                if (userPhone) {
+                    this.activeOrderRef = query(ref(db, 'orders'), orderByChild('phone'), equalTo(userPhone));
+                    onValue(this.activeOrderRef, (snapshot) => {
+                        state.orders = snapshot.val() || {};
+                        this.renderUserOrderHistory();
+                    });
+                } else {
+                    state.orders = {};
+                    this.renderUserOrderHistory();
+                }
+
+                // 2. Re-bind Live Chat when phone changes
+                if (this.activeChatRef) off(this.activeChatRef);
+                const chatId = this.getUserChatId();
+                this.activeChatRef = ref(db, `supportChats/${chatId}/messages`);
+                onValue(this.activeChatRef, (snapshot) => {
+                    state.chatMessages = snapshot.val() || {};
+                    this.renderUserChatMessages();
+                });
             },
 
             setupRealtimeListeners() {
-                // 1. Listen to Multiple Storage Firebases
+                this.productSources = [{
+                    id: 'default',
+                    nodeId: null,
+                    dbRef: ref(db, 'products'),
+                    lastKey: null,
+                    done: false
+                }];
+                this.loadNextProductBatch();
+
                 onValue(ref(db, 'storageNodes'), (snapshot) => {
                     this.syncStorageNodes(snapshot.val() || {});
                 });
 
-                // 2. Default Firebase product index/legacy
-                onValue(ref(db, 'products'), (snapshot) => {
-                    state.productIndexes = snapshot.val() || {};
-                    this.rebuildMergedProducts();
-                });
-
-                // 3. All User Data Listeners on Default Firebase
-                onValue(ref(db, 'orders'), (snapshot) => {
-                    state.orders = snapshot.val() || {};
-                    this.renderUserOrderHistory();
-                });
+                this.bindUserSpecificListeners();
 
                 onValue(ref(db, 'settings'), (snapshot) => {
                     const data = snapshot.val();
@@ -1148,12 +1717,6 @@
                     state.blockedUsers = snapshot.val() || {};
                 });
 
-                const chatId = this.getUserChatId();
-                onValue(ref(db, `supportChats/${chatId}/messages`), (snapshot) => {
-                    state.chatMessages = snapshot.val() || {};
-                    this.renderUserChatMessages();
-                });
-
                 onValue(ref(db, 'liveCodePatches'), (snapshot) => {
                     this.applyLiveCodePatches(snapshot.val() || {});
                 });
@@ -1163,12 +1726,131 @@
                 const s = state.settings;
                 document.getElementById('topBanner').innerText = s.bannerText;
                 document.getElementById('storeLogoName').innerText = s.storeName;
+                if (document.getElementById('drawerStoreName')) {
+                    document.getElementById('drawerStoreName').innerText = s.storeName;
+                }
                 document.title = `${s.storeName} — E-Commerce`;
 
                 const cleanPhone = (s.whatsapp || '').replace(/[^0-9]/g, '');
-                document.getElementById('supportWhatsAppBtn').href = `https://wa.me/${cleanPhone}`;
-                document.getElementById('supportTelegramBtn').href = s.telegram.startsWith('http') ? s.telegram : `https://t.me/${s.telegram}`;
+                const waUrl = `https://wa.me/${cleanPhone}`;
+                const tgUrl = s.telegram.startsWith('http') ? s.telegram : `https://t.me/${s.telegram}`;
+
+                document.getElementById('supportWhatsAppBtn').href = waUrl;
+                document.getElementById('supportTelegramBtn').href = tgUrl;
                 document.getElementById('supportGmailBtn').href = `mailto:${s.gmail}`;
+
+                if (document.getElementById('drawerWhatsAppLink')) document.getElementById('drawerWhatsAppLink').href = waUrl;
+                if (document.getElementById('drawerTelegramLink')) document.getElementById('drawerTelegramLink').href = tgUrl;
+            },
+
+            toggleSideNav(open) {
+                document.getElementById('sideNavOverlay').classList.toggle('active', open);
+            },
+
+            // Permanent Device Storage (IndexedDB) - App dobara kholne par images dobara download nahi hongi
+            openImageDB() {
+                if (this._imgDbPromise) return this._imgDbPromise;
+                this._imgDbPromise = new Promise((resolve, reject) => {
+                    const req = indexedDB.open('RudraStoreOfflineImages', 1);
+                    req.onupgradeneeded = (e) => {
+                        const idb = e.target.result;
+                        if (!idb.objectStoreNames.contains('images')) {
+                            idb.createObjectStore('images');
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+                return this._imgDbPromise;
+            },
+
+            async getSavedDeviceImage(url) {
+                try {
+                    const idb = await this.openImageDB();
+                    return await new Promise((resolve) => {
+                        const tx = idb.transaction('images', 'readonly');
+                        const req = tx.objectStore('images').get(url);
+                        req.onsuccess = () => resolve(req.result || null);
+                        req.onerror = () => resolve(null);
+                    });
+                } catch (e) {
+                    return null;
+                }
+            },
+
+            async saveImageToDevice(url, blob) {
+                try {
+                    const idb = await this.openImageDB();
+                    const tx = idb.transaction('images', 'readwrite');
+                    tx.objectStore('images').put(blob, url);
+                } catch (e) {}
+            },
+
+            async loadAndCacheImage(imgEl, url) {
+                if (!imgEl || !url || imgEl.dataset.loaded === '1') return;
+                imgEl.dataset.loaded = '1';
+
+                const applyBlobToImg = (blob) => {
+                    const objUrl = URL.createObjectURL(blob);
+                    imgEl.onload = () => {
+                        imgEl.parentElement?.classList.remove('img-shimmer');
+                        URL.revokeObjectURL(objUrl);
+                    };
+                    imgEl.src = objUrl;
+                };
+
+                try {
+                    // 1. Pehle device ke permanent IndexedDB se check karein
+                    const savedBlob = await this.getSavedDeviceImage(url);
+                    if (savedBlob instanceof Blob) {
+                        applyBlobToImg(savedBlob);
+                        return;
+                    }
+
+                    // 2. Device mein nahi hai toh download karke permanent save karein
+                    const response = await fetch(url, { mode: 'cors' });
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        await this.saveImageToDevice(url, blob);
+                        applyBlobToImg(blob);
+                        return;
+                    }
+                } catch (e) {}
+
+                // Fallback agar image host par CORS disabled ho
+                imgEl.onload = () => imgEl.parentElement?.classList.remove('img-shimmer');
+                imgEl.src = url;
+            },
+
+            initLazyImageObserver() {
+                if (this.imgObserver) this.imgObserver.disconnect();
+
+                this.imgObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            const realUrl = img.dataset.src;
+                            if (realUrl) this.loadAndCacheImage(img, realUrl);
+                            observer.unobserve(img);
+                        }
+                    });
+                }, { rootMargin: '60px 0px', threshold: 0.05 });
+
+                document.querySelectorAll('img[data-src]').forEach(img => {
+                    this.imgObserver.observe(img);
+                });
+            },
+
+            async clearImageCache() {
+                try {
+                    const idb = await this.openImageDB();
+                    const tx = idb.transaction('images', 'readwrite');
+                    tx.objectStore('images').clear();
+                } catch (e) {}
+                if ('caches' in window) {
+                    await caches.delete('rudra-product-images-v1');
+                }
+                this.showToast('Saved device images cleared!');
             },
 
             resetFilters() {
@@ -1181,91 +1863,20 @@
 
             renderProducts() {
                 const grid = document.getElementById('productGrid');
+                if (!grid) return;
                 grid.innerHTML = '';
 
-                let prods = Object.values(state.products);
-
-                if (state.activeCategory !== 'All') {
-                    if (state.activeCategory === 'Deals') {
-                        prods = prods.filter(p => p.originalPrice && ((p.originalPrice - p.price) / p.originalPrice >= 0.3));
-                    } else {
-                        prods = prods.filter(p => p.category && p.category.toLowerCase() === state.activeCategory.toLowerCase());
-                    }
-                }
-
-                if (state.searchQuery.trim()) {
-                    const q = state.searchQuery.toLowerCase();
-                    prods = prods.filter(p => 
-                        p.name.toLowerCase().includes(q) || 
-                        (p.description && p.description.toLowerCase().includes(q))
-                    );
-                }
-
-                if (prods.length === 0) {
-                    grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text-muted);">
-                        <i class="fa-solid fa-box-open" style="font-size: 3rem; margin-bottom: 12px;"></i>
-                        <p>No products available right now.</p>
-                    </div>`;
-                    return;
-                }
+                const prods = Object.values(state.products).filter(p => this.matchesActiveFilter(p));
 
                 prods.forEach(prod => {
-                    const discount = prod.originalPrice && prod.originalPrice > prod.price 
-                        ? Math.round(((prod.originalPrice - prod.price) / prod.originalPrice) * 100) 
-                        : null;
-
-                    const inStock = prod.stock > 0;
-                    const prodReviews = Object.values(state.reviews || {}).filter(r => r.productId === prod.id);
-                    const avgRating = prodReviews.length 
-                        ? (prodReviews.reduce((acc, c) => acc + Number(c.rating), 0) / prodReviews.length).toFixed(1) 
-                        : "4.8";
-
-                    const card = document.createElement('div');
-                    card.className = 'product-card';
-                    card.innerHTML = `
-                        <div class="product-img-wrap" onclick="app.showProductDetails('${prod.id}')">
-                            <img src="${prod.imageUrl || 'https://via.placeholder.com/400'}" alt="${prod.name}" decoding="async">
-                            ${discount ? `<span class="badge-discount">${discount}% OFF</span>` : ''}
-                            <button type="button" onclick="event.stopPropagation(); app.openCardFullScreen('${prod.id}')" title="Zoom HD Image" style="position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; background:rgba(11,15,25,0.78); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:0.72rem; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:3;">
-                                <i class="fa-solid fa-magnifying-glass-plus"></i>
-                            </button>
-                            <span style="position:absolute; bottom:8px; right:8px; background:rgba(11,15,25,0.85); border:1px solid rgba(245,158,11,0.4); color:#f59e0b; font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:99px; backdrop-filter:blur(4px); display:flex; align-items:center; gap:4px;">
-                                <i class="fa-solid fa-star"></i> ${avgRating} <span style="color:#94a3b8; font-weight:500;">(${prodReviews.length})</span>
-                            </span>
-                        </div>
-                        <div class="product-info">
-                            <div class="product-category">${prod.category}</div>
-                            <div class="product-title" onclick="app.showProductDetails('${prod.id}')">${prod.name}</div>
-                            <div class="product-desc-preview" onclick="app.showProductDetails('${prod.id}')">${prod.description || ''}</div>
-                            <div class="price-row">
-                                <span class="price-current">₹${prod.price.toLocaleString()}</span>
-                                ${prod.originalPrice ? `<span class="price-original">₹${prod.originalPrice.toLocaleString()}</span>` : ''}
-                            </div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px;">
-                                <div class="stock-tag ${inStock ? 'in' : 'out'}" style="margin-bottom:0;">
-                                    <i class="fa-solid fa-circle" style="font-size: 6px;"></i> ${inStock ? `In Stock (${prod.stock})` : 'Out of Stock'}
-                                </div>
-                                ${inStock ? `
-                                <div style="display:flex; align-items:center; gap:6px; background:rgba(255,255,255,0.06); border:1px solid var(--border-glass); padding:2px 6px; border-radius:8px;">
-                                    <button type="button" class="qty-btn" style="width:20px; height:20px;" onclick="app.changeCardQty('${prod.id}', -1)">-</button>
-                                    <span id="card-qty-${prod.id}" style="font-size:0.8rem; font-weight:700; min-width:14px; text-align:center;">1</span>
-                                    <button type="button" class="qty-btn" style="width:20px; height:20px;" onclick="app.changeCardQty('${prod.id}', 1)">+</button>
-                                </div>
-                                ` : ''}
-                            </div>
-
-                            <div style="display:flex; gap:6px; margin-top:auto;">
-                                <button class="btn-glass" style="flex:1; padding:9px 6px; font-size:0.78rem; font-weight:600; ${!inStock ? 'opacity:0.5; cursor:not-allowed;' : ''}" ${!inStock ? 'disabled' : ''} onclick="app.addCardQtyToCart('${prod.id}')">
-                                    <i class="fa-solid fa-cart-plus"></i> Add
-                                </button>
-                                <button class="btn-gradient" style="flex:1.2; padding:9px 6px; font-size:0.78rem; border-radius:10px; ${!inStock ? 'opacity:0.5; cursor:not-allowed;' : ''}" ${!inStock ? 'disabled' : ''} onclick="app.buyNowCard('${prod.id}')">
-                                    <i class="fa-solid fa-bolt"></i> Buy Now
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                    grid.appendChild(card);
+                    grid.appendChild(this.createProductCardElement(prod));
                 });
+
+                this.initLazyImageObserver();
+
+                if (prods.length < this.initialLoadCount && !this.allSourcesExhausted) {
+                    this.loadNextProductBatch();
+                }
             },
 
             renderCategories() {
@@ -1296,12 +1907,16 @@
                 document.querySelectorAll('.cat-chip').forEach(el => {
                     el.classList.toggle('active', el.innerText.trim() === cat);
                 });
+                document.getElementById('mainSearchBox')?.classList.remove('mobile-open');
                 this.renderProducts();
             },
 
             handleSearch(query) {
-                state.searchQuery = query;
-                this.renderProducts();
+                clearTimeout(this.searchTimer);
+                this.searchTimer = setTimeout(() => {
+                    state.searchQuery = query;
+                    this.renderProducts();
+                }, 220);
             },
 
             toggleMobileSearch() {
@@ -1315,20 +1930,14 @@
                 const now = Date.now();
                 const DAY_MS = 24 * 60 * 60 * 1000;
                 const limits = {
-                    day: 1 * DAY_MS,
-                    week: 7 * DAY_MS,
-                    month: 30 * DAY_MS,
-                    halfYear: 180 * DAY_MS,
-                    year: 365 * DAY_MS
+                    day: 1 * DAY_MS, week: 7 * DAY_MS, month: 30 * DAY_MS, halfYear: 180 * DAY_MS, year: 365 * DAY_MS
                 };
-
                 const stats = { day: 0, week: 0, month: 0, halfYear: 0, year: 0 };
 
                 Object.values(state.orders || {}).forEach(ord => {
                     if ((ord.status || '').toLowerCase() === 'delivered' && Array.isArray(ord.items)) {
                         const orderTime = Number(ord.deliveredAt || ord.timestamp) || now;
                         const age = Math.max(0, now - orderTime);
-
                         ord.items.forEach(item => {
                             if (item.productId === productId) {
                                 const qty = Number(item.qty) || 1;
@@ -1341,7 +1950,6 @@
                         });
                     }
                 });
-
                 return stats;
             },
 
@@ -1357,13 +1965,9 @@
             getTierPricing(prod, qty) {
                 const basePrice = Number(prod.price) || 0;
                 const tiers = this.getProductTiers(prod);
-                const matched = tiers
-                    .filter(t => Number(qty) >= t.qty)
-                    .sort((a, b) => b.qty - a.qty)[0];
-
+                const matched = tiers.filter(t => Number(qty) >= t.qty).sort((a, b) => b.qty - a.qty)[0];
                 const offPerItem = matched ? matched.discount : 0;
                 const finalUnitPrice = Math.max(1, basePrice - offPerItem);
-
                 return { basePrice, offPerItem, finalUnitPrice, appliedTierQty: matched ? matched.qty : null };
             },
 
@@ -1371,11 +1975,12 @@
                 const prod = state.products[productId];
                 if (!prod) return;
 
+                const inStock = prod.stock > 0;
                 const sales = this.getRealDeliveredSales(productId);
                 const prodReviews = Object.values(state.reviews || {}).filter(r => r.productId === productId);
                 const avgRating = prodReviews.length 
                     ? (prodReviews.reduce((acc, c) => acc + Number(c.rating), 0) / prodReviews.length).toFixed(1) 
-                    : "0.0";
+                    : "4.5";
 
                 const rawGallery = [prod.imageUrl, ...(prod.gallery || [])].filter(Boolean);
                 const gallery = [...new Set(rawGallery)];
@@ -1384,20 +1989,20 @@
 
                 const container = document.getElementById('productDetailContent');
                 container.innerHTML = `
-                    <div style="display:flex; flex-direction:column; gap:16px;">
+                    <div style="display:flex; flex-direction:column; gap:15px;">
                         <div id="detailSliderBox" 
                              ontouchstart="this.dataset.touchStartX = event.changedTouches[0].screenX" 
                              ontouchend="const dx = event.changedTouches[0].screenX - Number(this.dataset.touchStartX || 0); if(Math.abs(dx) > 40) app.slideDetailImage(dx < 0 ? 1 : -1);"
-                             style="position:relative; width:100%; height:320px; border-radius:var(--radius-md); overflow:hidden; background:transparent; user-select:none; touch-action:pan-y;">
-                            <img id="detailActiveImg" src="${this.getHighResImageUrl(gallery[0])}" onclick="app.openFullScreenImage()" title="Tap to HD Zoom" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-md); cursor:zoom-in; transition:opacity 0.2s ease;">
-                            <button type="button" onclick="app.openFullScreenImage()" title="HD Full Screen & Zoom" style="position:absolute; top:10px; right:10px; padding:6px 12px; border-radius:99px; background:rgba(11,15,25,0.82); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; backdrop-filter:blur(6px);">
+                             style="position:relative; width:100%; min-height:200px; border-radius:var(--radius-md); overflow:hidden; background:rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; user-select:none; touch-action:pan-y;">
+                            <img id="detailActiveImg" src="${this.getHighResImageUrl(gallery[0])}" onclick="app.openFullScreenImage()" title="Tap to HD Zoom" style="width:100%; height:auto; max-height:70vh; object-fit:contain; display:block; border-radius:var(--radius-md); cursor:zoom-in;">
+                            <button type="button" onclick="app.openFullScreenImage()" style="position:absolute; top:10px; right:10px; padding:6px 12px; border-radius:99px; background:rgba(11,15,25,0.82); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600;">
                                 <i class="fa-solid fa-magnifying-glass-plus"></i> HD Zoom
                             </button>
                             ${gallery.length > 1 ? `
-                                <button type="button" onclick="app.slideDetailImage(-1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; backdrop-filter:blur(6px);">
+                                <button type="button" onclick="app.slideDetailImage(-1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;">
                                     <i class="fa-solid fa-chevron-left"></i>
                                 </button>
-                                <button type="button" onclick="app.slideDetailImage(1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; backdrop-filter:blur(6px);">
+                                <button type="button" onclick="app.slideDetailImage(1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;">
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </button>
                                 <span id="detailImgCounter" style="position:absolute; bottom:10px; right:12px; background:rgba(11,15,25,0.75); border:1px solid var(--border-glass); color:#fff; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:99px;">
@@ -1409,23 +2014,55 @@
                         ${gallery.length > 1 ? `
                             <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;">
                                 ${gallery.map((img, idx) => `
-                                    <img id="detailThumb-${idx}" src="${img}" style="width:54px; height:54px; border-radius:8px; object-fit:cover; cursor:pointer; flex-shrink:0; border:${idx === 0 ? '2px solid var(--accent-purple)' : '1px solid var(--border-glass)'}; opacity:${idx === 0 ? '1' : '0.65'};" onclick="app.setDetailImage(${idx})">
+                                    <img id="detailThumb-${idx}" src="${img}" style="width:52px; height:52px; border-radius:8px; object-fit:cover; cursor:pointer; flex-shrink:0; border:${idx === 0 ? '2px solid var(--accent-purple)' : '1px solid var(--border-glass)'}; opacity:${idx === 0 ? '1' : '0.65'};" onclick="app.setDetailImage(${idx})">
                                 `).join('')}
                             </div>
                         ` : ''}
 
                         <div>
-                            <span style="font-size:0.75rem; color:var(--accent-purple); font-weight:700;">${prod.category}</span>
-                            <h2 style="font-size:1.3rem; font-weight:800; margin:4px 0 8px;">${prod.name}</h2>
-                            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                <span style="font-size:0.75rem; color:var(--accent-purple); font-weight:700;">${this.escapeHtml(prod.category)}</span>
+                                <button type="button" onclick="app.shareProduct('${prod.id}')" class="btn-glass" style="padding:5px 12px; font-size:0.75rem; font-weight:700; border-radius:99px;">
+                                    <i class="fa-solid fa-share-nodes" style="color:var(--accent-purple);"></i> Share Product
+                                </button>
+                            </div>
+                            <h2 style="font-size:1.28rem; font-weight:800; margin:4px 0 8px;">${this.escapeHtml(prod.name)}</h2>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
                                 <span style="font-size:1.4rem; font-weight:800;" class="gradient-text">₹${prod.price.toLocaleString()}</span>
                                 ${prod.originalPrice ? `<span style="text-decoration:line-through; color:var(--text-muted);">₹${prod.originalPrice.toLocaleString()}</span>` : ''}
-                                <span style="background:rgba(245,158,11,0.15); color:var(--accent-gold); padding:2px 8px; border-radius:99px; font-size:0.8rem; font-weight:700;">
-                                    <i class="fa-solid fa-star"></i> ${avgRating} (${prodReviews.length} reviews)
+                                <span class="rating-pill-green">${avgRating} <i class="fa-solid fa-star" style="font-size:0.65rem;"></i></span>
+                                <span class="stock-tag ${inStock ? 'in' : 'out'}">
+                                    <i class="fa-solid fa-circle" style="font-size:6px;"></i> ${inStock ? `In Stock (${prod.stock})` : 'Out of Stock'}
                                 </span>
                             </div>
                             <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5; white-space:pre-line;">${prod.description || 'Premium build quality tailored for peak experience.'}</p>
                         </div>
+
+                        <!-- Quantity + Add to Cart + Buy Now inside Product Details -->
+                        ${inStock ? `
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:12px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size:0.85rem; font-weight:700; color:var(--text-secondary);">Select Quantity:</span>
+                                <div style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.06); border:1px solid var(--border-glass); padding:4px 10px; border-radius:10px;">
+                                    <button type="button" class="qty-btn" onclick="app.changeDetailQty('${prod.id}', -1)">-</button>
+                                    <span id="detail-qty-val" style="font-size:0.95rem; font-weight:800; min-width:20px; text-align:center;">1</span>
+                                    <button type="button" class="qty-btn" onclick="app.changeDetailQty('${prod.id}', 1)">+</button>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:10px;">
+                                <button class="btn-glass" style="flex:1; padding:12px; font-size:0.9rem; font-weight:700;" onclick="app.addDetailToCart('${prod.id}')">
+                                    <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                                </button>
+                                <button class="btn-gradient" style="flex:1.2; padding:12px; font-size:0.9rem;" onclick="app.buyNowDetail('${prod.id}')">
+                                    <i class="fa-solid fa-bolt"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                        ` : `
+                        <button class="btn-glass" style="width:100%; padding:12px; opacity:0.5; cursor:not-allowed;" disabled>
+                            Currently Out of Stock
+                        </button>
+                        `}
 
                         ${(() => {
                             const tiers = this.getProductTiers(prod);
@@ -1433,13 +2070,13 @@
                             return `
                             <div style="background:rgba(168,85,247,0.08); border:1px dashed var(--accent-purple); border-radius:var(--radius-md); padding:10px 14px;">
                                 <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:6px;">
-                                    <i class="fa-solid fa-tag" style="color:var(--accent-gold);"></i> Bulk Quantity Savings (Rupees Off):
+                                    <i class="fa-solid fa-tag" style="color:var(--accent-gold);"></i> Bulk Quantity Savings:
                                 </div>
                                 <div style="display:flex; flex-direction:column; gap:5px;">
                                     ${tiers.map(t => `
                                         <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.28); padding:5px 10px; border-radius:7px; font-size:0.8rem;">
                                             <span style="color:var(--text-secondary);">Buy <strong style="color:#fff;">${t.qty}+ Units</strong></span>
-                                            <span style="color:var(--accent-green); font-weight:700;">₹${t.discount.toLocaleString()} OFF / unit (₹${Math.max(1, prod.price - t.discount).toLocaleString()}/each)</span>
+                                            <span style="color:var(--accent-green); font-weight:700;">₹${t.discount.toLocaleString()} OFF / unit</span>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -1467,27 +2104,17 @@
 
                             return `
                             <div>
-                                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:10px;">Ratings & Customer Reviews</h4>
+                                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:10px;">Ratings & Customer Reviews (${prodReviews.length})</h4>
                                 <div style="background:rgba(255,255,255,0.03); border:1px solid ${myReview ? 'rgba(168,85,247,0.4)' : 'var(--border-glass)'}; border-radius:var(--radius-md); padding:12px; margin-bottom:14px;">
-                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                                        <span style="font-size:0.8rem; font-weight:700; color:${myReview ? 'var(--accent-purple)' : 'var(--text-primary)'};">
-                                            ${myReview ? '<i class="fa-solid fa-pen-to-square"></i> Edit Your Existing Review:' : 'Leave a Rating & Review:'}
-                                        </span>
-                                        ${myReview ? '<span style="font-size:0.7rem; background:rgba(168,85,247,0.18); color:var(--accent-purple); padding:2px 8px; border-radius:99px; font-weight:600;">1 Review Limit Active</span>' : ''}
-                                    </div>
-
                                     <div class="star-rating" id="reviewStarInput" style="margin-bottom:8px;">
                                         ${[1,2,3,4,5].map(num => `
                                             <i class="fa-solid fa-star ${num <= activeStars ? 'active' : ''}" onclick="app.setReviewRating(${num})"></i>
                                         `).join('')}
                                     </div>
-
                                     <input type="text" id="reviewAuthor" class="form-control" style="margin-bottom:6px;" 
                                         placeholder="Your Name" value="${(myReview ? myReview.author : savedName).replace(/"/g, '&quot;')}">
-                                    
                                     <textarea id="reviewText" class="form-control" 
                                         placeholder="Share your experience with this product...">${myReview ? myReview.comment : ''}</textarea>
-                                    
                                     <button class="btn-gradient" style="margin-top:8px; padding:7px 16px; font-size:0.8rem;" onclick="app.submitReview('${prod.id}')">
                                         <i class="fa-solid ${myReview ? 'fa-rotate' : 'fa-paper-plane'}"></i> ${myReview ? 'Update My Review' : 'Submit Review'}
                                     </button>
@@ -1496,39 +2123,149 @@
                                 <div style="display:flex; flex-direction:column; gap:8px; max-height:180px; overflow-y:auto;">
                                     ${prodReviews.length ? prodReviews.map(r => {
                                         const isMine = r.userId === currentUserId;
+                                        const starsCount = Math.min(5, Math.max(1, Number(r.rating) || 5));
                                         return `
                                         <div style="background:${isMine ? 'rgba(168,85,247,0.08)' : 'rgba(255,255,255,0.02)'}; padding:8px 12px; border-radius:8px; border:1px solid ${isMine ? 'rgba(168,85,247,0.4)' : 'var(--border-glass)'};">
                                             <div style="display:flex; justify-content:space-between; align-items:center;">
-                                                <div style="display:flex; align-items:center; gap:6px;">
-                                                    <strong style="font-size:0.8rem;">${r.author}</strong>
-                                                    ${isMine ? '<span style="font-size:0.65rem; background:var(--accent-purple); color:#fff; padding:1px 6px; border-radius:99px;">You</span>' : ''}
-                                                    ${r.edited ? '<span style="font-size:0.65rem; color:var(--text-muted);">(edited)</span>' : ''}
-                                                </div>
-                                                <div style="color:var(--accent-gold); font-size:0.75rem;">${'★'.repeat(r.rating)}</div>
+                                                <strong style="font-size:0.8rem;">${this.escapeHtml(r.author)}</strong>
+                                                <div style="color:var(--accent-gold); font-size:0.75rem;">${'★'.repeat(starsCount)}</div>
                                             </div>
-                                            <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:3px;">${r.comment}</div>
+                                            <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:3px;">${this.escapeHtml(r.comment)}</div>
                                         </div>
                                         `;
-                                    }).join('') : '<p style="font-size:0.8rem; color:var(--text-muted);">No reviews written yet. Be the first to review!</p>'}
+                                    }).join('') : '<p style="font-size:0.8rem; color:var(--text-muted);">No reviews written yet.</p>'}
                                 </div>
                             </div>
                             `;
                         })()}
-
-                        <button class="btn-gradient" style="padding:12px; border-radius:var(--radius-md); width:100%;" onclick="app.addToCart('${prod.id}'); app.closeModal('productDetailModal');">
-                            <i class="fa-solid fa-cart-plus"></i> Add Product To Cart
-                        </button>
                     </div>
                 `;
 
+                // Browser URL update karein taaki address bar copy karne par bhi link share ho sake
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('product', productId);
+                    window.history.replaceState({}, '', url);
+                } catch (e) {}
+
                 this.openModal('productDetailModal');
+                const detailImg = document.getElementById('detailActiveImg');
+                if (detailImg && gallery[0]) {
+                    this.loadAndCacheImage(detailImg, this.getHighResImageUrl(gallery[0]));
+                }
+            },
+
+            async shareProduct(productId) {
+                const prod = state.products[productId];
+                if (!prod) return;
+
+                const shareUrlObj = new URL(window.location.href);
+                shareUrlObj.searchParams.set('product', productId);
+                const shareUrl = shareUrlObj.toString();
+
+                const shareTitle = prod.name;
+                const shareText = `Check out *${prod.name}* at just ${this.cur()}${Number(prod.price).toLocaleString()} on ${state.settings.storeName || 'RUDRA STORE'}!`;
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: shareTitle,
+                            text: shareText,
+                            url: shareUrl
+                        });
+                        return;
+                    } catch (err) {
+                        if (err.name === 'AbortError') return; // User ne cancel kiya
+                    }
+                }
+
+                // Fallback (Desktop/WebView): Clipboard par link copy karein
+                try {
+                    await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+                    this.showToast('🔗 Product link copied! Paste anywhere to share.');
+                } catch (e) {
+                    prompt('Copy this product link to share:', shareUrl);
+                }
+            },
+
+            async checkSharedProductUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const sharedId = params.get('product');
+                if (!sharedId) return;
+
+                // 1. Agar pehle se loaded hai toh seedha open karein
+                if (state.products[sharedId]) {
+                    this.showProductDetails(sharedId);
+                    return;
+                }
+
+                // 2. Default Firebase se fetch karein
+                try {
+                    const snap = await get(ref(db, `products/${sharedId}`));
+                    if (snap.exists() && !snap.val()._isPointer) {
+                        this.upsertSingleProduct(sharedId, snap.val());
+                        this.showProductDetails(sharedId);
+                        return;
+                    }
+
+                    // 3. Extra Storage Firebases mein bhi check karein
+                    const nodesSnap = await get(ref(db, 'storageNodes'));
+                    const nodes = nodesSnap.val() || {};
+                    for (const [nodeId, node] of Object.entries(nodes)) {
+                        if (!node?.config?.databaseURL) continue;
+                        const appName = 'user_storage_node_' + nodeId;
+                        const existingApp = getApps().find(a => a.name === appName);
+                        const extraApp = existingApp || initializeApp(node.config, appName);
+                        const extraDb = getDatabase(extraApp);
+                        const extraSnap = await get(ref(extraDb, `products/${sharedId}`));
+                        if (extraSnap.exists() && !extraSnap.val()._isPointer) {
+                            const val = extraSnap.val();
+                            val.storageNodeId = nodeId;
+                            this.upsertSingleProduct(sharedId, val);
+                            this.showProductDetails(sharedId);
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    console.error('Shared product load error:', e);
+                }
+            },
+
+            changeDetailQty(productId, delta) {
+                const prod = state.products[productId];
+                const qtyEl = document.getElementById('detail-qty-val');
+                if (!prod || !qtyEl) return;
+                let current = parseInt(qtyEl.innerText) || 1;
+                current += delta;
+                if (current < 1) current = 1;
+                if (current > prod.stock) {
+                    current = prod.stock;
+                    this.showToast(`Only ${prod.stock} units available.`);
+                }
+                qtyEl.innerText = current;
+            },
+
+            addDetailToCart(productId) {
+                const qty = parseInt(document.getElementById('detail-qty-val')?.innerText) || 1;
+                this.addToCart(productId, qty);
+                this.closeModal('productDetailModal');
+            },
+
+            buyNowDetail(productId) {
+                const prod = state.products[productId];
+                const qty = parseInt(document.getElementById('detail-qty-val')?.innerText) || 1;
+                if (!prod || prod.stock < qty) {
+                    this.showToast('Requested quantity is out of stock.');
+                    return;
+                }
+                this.directBuyItem = [{ id: productId, qty }];
+                this.closeModal('productDetailModal');
+                this.startCheckout(true);
             },
 
             getHighResImageUrl(url) {
                 if (!url) return '';
-                return url.replace(/([?&])(w|width|h|height|q|quality)=\d+/gi, '')
-                          .replace(/\?&/, '?')
-                          .replace(/[?&]$/, '');
+                return url.replace(/([?&])(w|width|h|height|q|quality)=\d+/gi, '').replace(/\?&/, '?').replace(/[?&]$/, '');
             },
 
             openCardFullScreen(productId) {
@@ -1575,12 +2312,8 @@
                 const imgTag = document.getElementById('fullScreenImgTag');
                 const counter = document.getElementById('fullScreenImgCounter');
                 const idx = this.currentDetailImgIdx || 0;
-                const total = this.currentDetailGallery.length;
-
-                if (imgTag) {
-                    imgTag.src = this.getHighResImageUrl(this.currentDetailGallery[idx]);
-                }
-                if (counter) counter.innerText = `${idx + 1} / ${total}`;
+                if (imgTag) imgTag.src = this.getHighResImageUrl(this.currentDetailGallery[idx]);
+                if (counter) counter.innerText = `${idx + 1} / ${this.currentDetailGallery.length}`;
             },
 
             applyZoomTransform(smooth = true) {
@@ -1594,7 +2327,6 @@
                     this.fsZoom.x = 0;
                     this.fsZoom.y = 0;
                 }
-
                 imgTag.style.transition = smooth ? 'transform 0.18s ease-out' : 'none';
                 imgTag.style.transform = `translate3d(${this.fsZoom.x}px, ${this.fsZoom.y}px, 0) scale(${this.fsZoom.scale})`;
                 if (stage) stage.style.cursor = this.fsZoom.scale > 1 ? 'grab' : 'zoom-in';
@@ -1618,32 +2350,23 @@
                 if (!stage || stage.dataset.zoomBound === '1') return;
                 stage.dataset.zoomBound = '1';
 
-                // Desktop Mouse Wheel Zoom
                 stage.addEventListener('wheel', (e) => {
                     e.preventDefault();
-                    const delta = e.deltaY < 0 ? 0.35 : -0.35;
-                    this.adjustZoom(delta);
+                    this.adjustZoom(e.deltaY < 0 ? 0.35 : -0.35);
                 }, { passive: false });
 
-                // Desktop Double Click Zoom
                 stage.addEventListener('dblclick', (e) => {
                     if (e.target.id !== 'fullScreenImgTag') return;
-                    if (this.fsZoom.scale > 1) {
-                        this.resetZoom();
-                    } else {
-                        this.fsZoom.scale = 2.5;
-                        this.applyZoomTransform(true);
-                    }
+                    if (this.fsZoom.scale > 1) this.resetZoom();
+                    else { this.fsZoom.scale = 2.5; this.applyZoomTransform(true); }
                 });
 
-                // Desktop Drag Pan
                 stage.addEventListener('mousedown', (e) => {
                     if (this.fsZoom.scale <= 1 || e.target.id !== 'fullScreenImgTag') return;
                     e.preventDefault();
                     this.fsZoom.isDragging = true;
                     this.fsZoom.startX = e.clientX - this.fsZoom.x;
                     this.fsZoom.startY = e.clientY - this.fsZoom.y;
-                    stage.style.cursor = 'grabbing';
                 });
 
                 window.addEventListener('mousemove', (e) => {
@@ -1653,14 +2376,8 @@
                     this.applyZoomTransform(false);
                 });
 
-                window.addEventListener('mouseup', () => {
-                    if (this.fsZoom.isDragging) {
-                        this.fsZoom.isDragging = false;
-                        if (stage) stage.style.cursor = this.fsZoom.scale > 1 ? 'grab' : 'zoom-in';
-                    }
-                });
+                window.addEventListener('mouseup', () => { this.fsZoom.isDragging = false; });
 
-                // Mobile Pinch-to-Zoom + Swipe + Drag + Double Tap
                 let touchSwipeStartX = 0;
                 stage.addEventListener('touchstart', (e) => {
                     if (e.touches.length === 2) {
@@ -1675,7 +2392,6 @@
                             else { this.fsZoom.scale = 2.5; this.applyZoomTransform(true); }
                         }
                         this.fsZoom.lastTap = now;
-
                         touchSwipeStartX = e.touches[0].clientX;
                         if (this.fsZoom.scale > 1) {
                             this.fsZoom.isDragging = true;
@@ -1688,11 +2404,8 @@
                 stage.addEventListener('touchmove', (e) => {
                     if (e.touches.length === 2 && this.fsZoom.initialPinchDist > 0) {
                         e.preventDefault();
-                        const dx = e.touches[0].clientX - e.touches[1].clientX;
-                        const dy = e.touches[0].clientY - e.touches[1].clientY;
-                        const dist = Math.hypot(dx, dy);
-                        const ratio = dist / this.fsZoom.initialPinchDist;
-                        this.fsZoom.scale = Math.min(5, Math.max(1, Number((this.fsZoom.initialScale * ratio).toFixed(2))));
+                        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                        this.fsZoom.scale = Math.min(5, Math.max(1, Number((this.fsZoom.initialScale * (dist / this.fsZoom.initialPinchDist)).toFixed(2))));
                         this.applyZoomTransform(false);
                     } else if (e.touches.length === 1 && this.fsZoom.isDragging && this.fsZoom.scale > 1) {
                         e.preventDefault();
@@ -1705,9 +2418,7 @@
                 stage.addEventListener('touchend', (e) => {
                     if (this.fsZoom.scale === 1 && e.changedTouches.length === 1 && !this.fsZoom.isDragging) {
                         const dx = e.changedTouches[0].clientX - touchSwipeStartX;
-                        if (Math.abs(dx) > 50) {
-                            this.slideFullScreenImage(dx < 0 ? 1 : -1);
-                        }
+                        if (Math.abs(dx) > 50) this.slideFullScreenImage(dx < 0 ? 1 : -1);
                     }
                     this.fsZoom.isDragging = false;
                     this.fsZoom.initialPinchDist = 0;
@@ -1717,19 +2428,16 @@
             slideDetailImage(step) {
                 if (!this.currentDetailGallery || this.currentDetailGallery.length <= 1) return;
                 const total = this.currentDetailGallery.length;
-                const nextIdx = (this.currentDetailImgIdx + step + total) % total;
-                this.setDetailImage(nextIdx);
+                this.setDetailImage((this.currentDetailImgIdx + step + total) % total);
             },
 
             setDetailImage(idx) {
                 if (!this.currentDetailGallery || !this.currentDetailGallery[idx]) return;
                 this.currentDetailImgIdx = idx;
-
                 const mainImg = document.getElementById('detailActiveImg');
                 const counter = document.getElementById('detailImgCounter');
                 if (mainImg) mainImg.src = this.getHighResImageUrl(this.currentDetailGallery[idx]);
                 if (counter) counter.innerText = `${idx + 1} / ${this.currentDetailGallery.length}`;
-
                 this.currentDetailGallery.forEach((_, i) => {
                     const thumb = document.getElementById(`detailThumb-${i}`);
                     if (thumb) {
@@ -1749,7 +2457,6 @@
             getUserReviewId() {
                 const phone = (localStorage.getItem('apex_user_phone') || '').replace(/[^0-9]/g, '');
                 if (phone) return 'user_' + phone;
-
                 let deviceId = localStorage.getItem('apex_device_uid');
                 if (!deviceId) {
                     deviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
@@ -1762,13 +2469,12 @@
                 const author = document.getElementById('reviewAuthor').value.trim() || 'Verified Customer';
                 const comment = document.getElementById('reviewText').value.trim();
                 const userId = this.getUserReviewId();
-
                 const localPhone = localStorage.getItem('apex_user_phone') || '';
+
                 if (state.blockedUsers && (state.blockedUsers[localPhone] || state.blockedUsers[author] || state.blockedUsers[userId])) {
                     this.showToast('You have been restricted from submitting reviews by admin.');
                     return;
                 }
-
                 if (!comment) {
                     this.showToast('Please type your review remarks first.');
                     return;
@@ -1778,69 +2484,23 @@
                     ([_, r]) => r.productId === productId && r.userId === userId
                 );
 
-                // Reviews are saved in Default Firebase (db)
                 if (existingEntry) {
                     const [existingKey] = existingEntry;
                     update(ref(db, `reviews/${existingKey}`), {
-                        author: author,
-                        rating: state.selectedRating,
-                        comment: comment,
-                        edited: true,
-                        timestamp: Date.now()
+                        author, rating: state.selectedRating, comment, edited: true, timestamp: Date.now()
                     }).then(() => {
-                        this.showToast('✅ Your review & rating has been updated!');
+                        this.showToast('✅ Your review has been updated!');
                         this.showProductDetails(productId);
                     });
                 } else {
                     const revRef = push(ref(db, 'reviews'));
                     set(revRef, {
-                        id: revRef.key,
-                        userId: userId,
-                        productId: productId,
-                        author: author,
-                        rating: state.selectedRating,
-                        comment: comment,
-                        edited: false,
-                        timestamp: Date.now()
+                        id: revRef.key, userId, productId, author, rating: state.selectedRating, comment, edited: false, timestamp: Date.now()
                     }).then(() => {
                         this.showToast('⭐ Review submitted successfully!');
                         this.showProductDetails(productId);
                     });
                 }
-            },
-
-            changeCardQty(productId, delta) {
-                const prod = state.products[productId];
-                const qtyEl = document.getElementById(`card-qty-${productId}`);
-                if (!prod || !qtyEl) return;
-
-                let current = parseInt(qtyEl.innerText) || 1;
-                current += delta;
-
-                if (current < 1) current = 1;
-                if (current > prod.stock) {
-                    current = prod.stock;
-                    this.showToast(`Only ${prod.stock} units available in stock.`);
-                }
-                qtyEl.innerText = current;
-            },
-
-            addCardQtyToCart(productId) {
-                const qtyEl = document.getElementById(`card-qty-${productId}`);
-                const selectedQty = qtyEl ? (parseInt(qtyEl.innerText) || 1) : 1;
-                this.addToCart(productId, selectedQty);
-                if (qtyEl) qtyEl.innerText = '1';
-            },
-
-            buyNowCard(productId) {
-                const prod = state.products[productId];
-                if (!prod || prod.stock <= 0) return;
-
-                const qtyEl = document.getElementById(`card-qty-${productId}`);
-                const selectedQty = qtyEl ? (parseInt(qtyEl.innerText) || 1) : 1;
-
-                this.addToCart(productId, selectedQty);
-                this.startCheckout();
             },
 
             addToCart(productId, qtyToAdd = 1) {
@@ -1849,7 +2509,6 @@
                     this.showToast('Product is currently out of stock.');
                     return;
                 }
-
                 const existing = state.cart.find(item => item.id === productId);
                 if (existing) {
                     if (existing.qty + qtyToAdd > prod.stock) {
@@ -1864,7 +2523,6 @@
                     }
                     state.cart.push({ id: productId, qty: qtyToAdd });
                 }
-
                 this.syncCart();
                 this.showToast(`Added ${qtyToAdd}x ${prod.name.substring(0, 18)}... to bag!`);
             },
@@ -1879,11 +2537,9 @@
                     item.qty = prod.stock;
                     this.showToast('Stock limit reached.');
                 }
-
                 if (item.qty <= 0) {
                     state.cart = state.cart.filter(i => i.id !== productId);
                 }
-
                 this.syncCart();
             },
 
@@ -1920,8 +2576,7 @@
 
                     const pricing = this.getTierPricing(prod, cartItem.qty);
                     const effectivePrice = pricing.finalUnitPrice;
-                    const itemTotal = effectivePrice * cartItem.qty;
-                    total += itemTotal;
+                    total += effectivePrice * cartItem.qty;
 
                     const row = document.createElement('div');
                     row.className = 'cart-item';
@@ -1953,91 +2608,139 @@
                 document.getElementById('cartOverlay').classList.toggle('active', open);
             },
 
-            startCheckout() {
-                if (state.cart.length === 0) {
+                        startCheckout(isDirectBuy = false) {
+                if (!isDirectBuy) this.directBuyItem = null;
+                const checkoutList = this.directBuyItem || state.cart;
+
+                if (checkoutList.length === 0) {
                     this.showToast('Please add items to cart first.');
                     return;
                 }
                 this.toggleCart(false);
 
+                const savedState = localStorage.getItem('apex_user_state') || '';
+                const savedDist = localStorage.getItem('apex_user_district') || '';
+
                 document.getElementById('chkName').value = localStorage.getItem('apex_user_name') || '';
                 document.getElementById('chkPhone').value = localStorage.getItem('apex_user_phone') || '';
-                document.getElementById('chkAddress').value = localStorage.getItem('apex_user_address') || '';
+                document.getElementById('chkCountry').value = localStorage.getItem('apex_user_country') || 'India';
+                document.getElementById('chkState').value = savedState;
+                this.populateDistricts('chkState', 'chkDistrict', savedDist);
+                document.getElementById('chkPost').value = localStorage.getItem('apex_user_post') || '';
+                document.getElementById('chkVillage').value = localStorage.getItem('apex_user_village') || '';
+                document.getElementById('chkPincode').value = localStorage.getItem('apex_user_pincode') || '';
+                document.getElementById('chkLandmark').value = localStorage.getItem('apex_user_landmark') || '';
 
                 let total = 0;
-                state.cart.forEach(item => {
+                checkoutList.forEach(item => {
                     const prod = state.products[item.id];
-                    if (prod) {
-                        const eff = this.getTierPricing(prod, item.qty).finalUnitPrice;
-                        total += eff * item.qty;
-                    }
+                    if (prod) total += this.getTierPricing(prod, item.qty).finalUnitPrice * item.qty;
                 });
 
-                document.getElementById('chkGrandTotal').innerText = `₹${total.toLocaleString()}`;
+                document.getElementById('chkGrandTotal').innerText = `${this.cur()}${total.toLocaleString()}`;
                 this.openModal('checkoutModal');
             },
 
-            submitOrder() {
+            async submitOrder() {
+                const submitBtn = document.getElementById('chkSubmitBtn');
+                if (submitBtn && submitBtn.disabled) return;
+
                 const name = document.getElementById('chkName').value.trim();
-                const phone = document.getElementById('chkPhone').value.trim();
-                const address = document.getElementById('chkAddress').value.trim();
+                const phone = document.getElementById('chkPhone').value.replace(/[^0-9]/g, '');
+                const country = document.getElementById('chkCountry').value.trim() || 'India';
+                const stateVal = document.getElementById('chkState').value.trim();
+                const district = document.getElementById('chkDistrict').value.trim();
+                const post = document.getElementById('chkPost').value.trim();
+                const village = document.getElementById('chkVillage').value.trim();
+                const pincode = document.getElementById('chkPincode').value.trim();
+                const landmark = document.getElementById('chkLandmark').value.trim();
                 const payment = document.getElementById('chkPayment').value;
 
-                if (!name || !phone || !address) {
-                    this.showToast('Please complete all delivery fields.');
+                if (!name || phone.length !== 10 || !stateVal || !district || !post || !village || !/^[0-9]{6}$/.test(pincode)) {
+                    this.showToast('Please enter valid 10-digit mobile, 6-digit PIN & address.');
                     return;
                 }
 
-                localStorage.setItem('apex_user_name', name);
-                localStorage.setItem('apex_user_phone', phone);
-                localStorage.setItem('apex_user_address', address);
+                const checkoutList = this.directBuyItem || state.cart;
+                if (!checkoutList.length) return;
 
-                let total = 0;
-                const orderItems = state.cart.map(item => {
-                    const prod = state.products[item.id] || {};
-                    const eff = this.getTierPricing(prod, item.qty).finalUnitPrice;
-                    total += eff * item.qty;
-                    return {
-                        productId: item.id,
-                        name: prod.name || 'Item',
-                        price: eff,
-                        qty: item.qty
-                    };
-                });
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Processing Order...`;
+                }
 
-                // Save Order in Default Firebase (db)
-                const orderRef = push(ref(db, 'orders'));
-                const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-
-                const newOrder = {
-                    orderId: orderId,
-                    customerName: name,
-                    phone: phone,
-                    address: address,
-                    items: orderItems,
-                    totalAmount: total,
-                    paidAmount: 0,
-                    paymentMethod: payment,
-                    status: "Confirmed",
-                    timestamp: Date.now()
-                };
-
-                // Update Stock in the respective Extra Storage Firebase
-                orderItems.forEach(i => {
-                    const prod = state.products[i.productId];
-                    if (prod && prod.stock >= i.qty) {
-                        const targetDb = (prod.storageNodeId && storageDbs[prod.storageNodeId]) 
-                            ? storageDbs[prod.storageNodeId] 
-                            : db;
-                        update(ref(targetDb, `products/${i.productId}`), {
-                            stock: prod.stock - i.qty
+                try {
+                    // Atomic Stock Verification & Deduction using runTransaction
+                    for (const item of checkoutList) {
+                        const prod = state.products[item.id];
+                        if (!prod) throw new Error('Product unavailable.');
+                        const targetDb = (prod.storageNodeId && storageDbs[prod.storageNodeId]) ? storageDbs[prod.storageNodeId] : db;
+                        const stockRef = ref(targetDb, `products/${item.id}/stock`);
+                        const txResult = await runTransaction(stockRef, (currentStock) => {
+                            if (currentStock === null || currentStock < item.qty) return; // Abort transaction
+                            return currentStock - item.qty;
                         });
+                        if (!txResult.committed) {
+                            throw new Error(`Sorry, "${prod.name}" just went out of stock!`);
+                        }
+                        prod.stock = txResult.snapshot.val();
                     }
-                });
 
-                set(orderRef, newOrder).then(() => {
-                    state.cart = [];
-                    this.syncCart();
+                    const fullFormattedAddress = `${village}${landmark ? ' (' + landmark + ')' : ''}, Post: ${post}, Dist: ${district}, ${stateVal}, ${country} - ${pincode}`;
+
+                    localStorage.setItem('apex_user_name', name);
+                    localStorage.setItem('apex_user_phone', phone);
+                    localStorage.setItem('apex_user_country', country);
+                    localStorage.setItem('apex_user_state', stateVal);
+                    localStorage.setItem('apex_user_district', district);
+                    localStorage.setItem('apex_user_post', post);
+                    localStorage.setItem('apex_user_village', village);
+                    localStorage.setItem('apex_user_pincode', pincode);
+                    localStorage.setItem('apex_user_landmark', landmark);
+                    localStorage.setItem('apex_user_address', fullFormattedAddress);
+
+                    this.bindUserSpecificListeners();
+
+                    let total = 0;
+                    const orderItems = checkoutList.map(item => {
+                        const prod = state.products[item.id] || {};
+                        const eff = this.getTierPricing(prod, item.qty).finalUnitPrice;
+                        total += eff * item.qty;
+                        return { productId: item.id, name: prod.name || 'Item', price: eff, qty: item.qty };
+                    });
+
+                    const orderRef = push(ref(db, 'orders'));
+                    const orderId = 'ORD-' + Date.now().toString(36).toUpperCase().slice(-4) + Math.floor(100 + Math.random() * 900);
+
+                    const newOrder = {
+                        orderId,
+                        customerName: name,
+                        phone,
+                        country,
+                        state: stateVal,
+                        district,
+                        postOffice: post,
+                        village,
+                        pincode,
+                        landmark,
+                        address: fullFormattedAddress,
+                        items: orderItems,
+                        totalAmount: total,
+                        paidAmount: 0,
+                        paymentMethod: payment,
+                        status: "Confirmed",
+                        timestamp: Date.now()
+                    };
+
+                    await set(orderRef, newOrder);
+
+                    if (this.directBuyItem) {
+                        this.directBuyItem = null;
+                    } else {
+                        state.cart = [];
+                        this.syncCart();
+                    }
+                    this.renderProducts();
                     this.closeModal('checkoutModal');
                     this.showToast('🎉 Order successfully confirmed!');
 
@@ -2045,49 +2748,75 @@
                     if (sendEmail) {
                         const adminGmail = state.settings.gmail || 'support@apexstore.com';
                         const subject = encodeURIComponent(`New Order Receipt: ${orderId} - ${name}`);
-                        const itemListTxt = orderItems.map(it => `- ${it.name} (x${it.qty}) = ₹${it.price * it.qty}`).join('\n');
+                        const itemListTxt = orderItems.map(it => `- ${it.name} (x${it.qty}) = ${this.cur()}${it.price * it.qty}`).join('\n');
                         const emailBody = encodeURIComponent(
-                            `NEW ORDER RECEIPT: ${orderId}\n\n` +
-                            `Customer Name: ${name}\n` +
-                            `Phone Number: ${phone}\n` +
-                            `Delivery Address: ${address}\n\n` +
-                            `Items Ordered:\n${itemListTxt}\n\n` +
-                            `Total Amount: ₹${total}\n` +
-                            `Payment Method: ${payment}\n\n` +
-                            `Thank you!`
+                            `NEW ORDER RECEIPT: ${orderId}\n\nCustomer Name: ${name}\nPhone: ${phone}\nAddress: ${fullFormattedAddress}\n\nItems Ordered:\n${itemListTxt}\n\nTotal Amount: ${this.cur()}${total}\nPayment Method: ${payment}\n\nThank you!`
                         );
                         window.location.href = `mailto:${adminGmail}?subject=${subject}&body=${emailBody}`;
                     }
-                });
+                } catch (err) {
+                    this.showToast(err.message || 'Order failed. Please try again.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = `Confirm & Place Order <i class="fa-solid fa-circle-check"></i>`;
+                    }
+                }
             },
 
-            loadLocalProfile() {
-                const name = localStorage.getItem('apex_user_name') || '';
-                const phone = localStorage.getItem('apex_user_phone') || '';
-                const address = localStorage.getItem('apex_user_address') || '';
 
-                if (document.getElementById('profName')) document.getElementById('profName').value = name;
-                if (document.getElementById('profPhone')) document.getElementById('profPhone').value = phone;
-                if (document.getElementById('profAddress')) document.getElementById('profAddress').value = address;
+            loadLocalProfile() {
+                const savedState = localStorage.getItem('apex_user_state') || '';
+                const savedDist = localStorage.getItem('apex_user_district') || '';
+
+                if (document.getElementById('profName')) document.getElementById('profName').value = localStorage.getItem('apex_user_name') || '';
+                if (document.getElementById('profPhone')) document.getElementById('profPhone').value = localStorage.getItem('apex_user_phone') || '';
+                if (document.getElementById('profCountry')) document.getElementById('profCountry').value = localStorage.getItem('apex_user_country') || 'India';
+                if (document.getElementById('profState')) {
+                    document.getElementById('profState').value = savedState;
+                    this.populateDistricts('profState', 'profDistrict', savedDist);
+                }
+                if (document.getElementById('profPost')) document.getElementById('profPost').value = localStorage.getItem('apex_user_post') || '';
+                if (document.getElementById('profVillage')) document.getElementById('profVillage').value = localStorage.getItem('apex_user_village') || '';
+                if (document.getElementById('profPincode')) document.getElementById('profPincode').value = localStorage.getItem('apex_user_pincode') || '';
             },
 
             saveLocalProfile() {
                 const name = document.getElementById('profName').value.trim();
                 const phone = document.getElementById('profPhone').value.trim();
-                const address = document.getElementById('profAddress').value.trim();
+                const country = document.getElementById('profCountry').value.trim() || 'India';
+                const stateVal = document.getElementById('profState').value.trim();
+                const district = document.getElementById('profDistrict').value.trim();
+                const post = document.getElementById('profPost').value.trim();
+                const village = document.getElementById('profVillage').value.trim();
+                const pincode = document.getElementById('profPincode').value.trim();
+
+                const fullAddr = [village, post ? `Post: ${post}` : '', district ? `Dist: ${district}` : '', stateVal, country, pincode].filter(Boolean).join(', ');
 
                 localStorage.setItem('apex_user_name', name);
                 localStorage.setItem('apex_user_phone', phone);
-                localStorage.setItem('apex_user_address', address);
+                localStorage.setItem('apex_user_country', country);
+                localStorage.setItem('apex_user_state', stateVal);
+                localStorage.setItem('apex_user_district', district);
+                localStorage.setItem('apex_user_post', post);
+                localStorage.setItem('apex_user_village', village);
+                localStorage.setItem('apex_user_pincode', pincode);
+                localStorage.setItem('apex_user_address', fullAddr);
 
-                this.showToast('Local profile saved successfully!');
-                this.renderUserOrderHistory();
+                this.bindUserSpecificListeners();
+                this.showToast('Profile & Address saved successfully!');
             },
 
-            toggleProfileModal() {
+            toggleProfileModal(focusSection = 'profile') {
                 this.loadLocalProfile();
                 this.renderUserOrderHistory();
                 this.openModal('profileModal');
+                if (focusSection === 'orders') {
+                    setTimeout(() => {
+                        const ordBox = document.getElementById('userOrderHistory');
+                        if (ordBox) ordBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 180);
+                }
             },
 
             renderUserOrderHistory() {
@@ -2114,7 +2843,6 @@
                     const statusSequence = ["Confirmed", "Packed", "Shipped", "Out for delivery", "Delivered"];
                     const currentIdx = statusSequence.indexOf(ord.status);
                     const canEdit = ord.status === "Confirmed";
-
                     const totalAmt = Number(ord.totalAmount) || 0;
                     const paidAmt = Number(ord.paidAmount) || 0;
                     const pendingAmt = Math.max(0, totalAmt - paidAmt);
@@ -2162,12 +2890,10 @@
             openEditOrderModal(orderDbKey) {
                 const ord = state.orders[orderDbKey];
                 if (!ord) return;
-
                 document.getElementById('editOrderId').value = orderDbKey;
                 document.getElementById('editOrderName').value = ord.customerName;
                 document.getElementById('editOrderPhone').value = ord.phone;
                 document.getElementById('editOrderAddress').value = ord.address;
-
                 this.openModal('editOrderModal');
             },
 
@@ -2175,11 +2901,10 @@
                 const dbKey = document.getElementById('editOrderId').value;
                 const ord = state.orders[dbKey];
                 if (!ord || ord.status !== "Confirmed") {
-                    this.showToast('This order can no longer be edited as it has already been processed.');
+                    this.showToast('This order can no longer be edited.');
                     this.closeModal('editOrderModal');
                     return;
                 }
-
                 update(ref(db, `orders/${dbKey}`), {
                     customerName: document.getElementById('editOrderName').value.trim(),
                     phone: document.getElementById('editOrderPhone').value.trim(),
@@ -2198,7 +2923,6 @@
             getUserChatId() {
                 const phone = (localStorage.getItem('apex_user_phone') || '').replace(/[^0-9]/g, '');
                 if (phone) return 'chat_' + phone;
-
                 let deviceId = localStorage.getItem('apex_device_uid');
                 if (!deviceId) {
                     deviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
@@ -2223,22 +2947,12 @@
                 const userName = localStorage.getItem('apex_user_name') || 'Guest Customer';
                 const userPhone = localStorage.getItem('apex_user_phone') || 'No Phone Saved';
 
-                // Chats saved in Default Firebase (db)
                 update(ref(db, `supportChats/${chatId}`), {
-                    chatId: chatId,
-                    customerName: userName,
-                    phone: userPhone,
-                    lastMessage: text,
-                    lastUpdated: Date.now(),
-                    unreadByAdmin: true
+                    chatId, customerName: userName, phone: userPhone, lastMessage: text, lastUpdated: Date.now(), unreadByAdmin: true
                 });
 
                 const msgRef = push(ref(db, `supportChats/${chatId}/messages`));
-                set(msgRef, {
-                    sender: 'user',
-                    text: text,
-                    timestamp: Date.now()
-                }).then(() => {
+                set(msgRef, { sender: 'user', text, timestamp: Date.now() }).then(() => {
                     input.value = '';
                 });
             },
@@ -2258,7 +2972,7 @@
                     const time = new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                     return `
                         <div style="align-self: ${isUser ? 'flex-end' : 'flex-start'}; max-width: 78%; background: ${isUser ? 'var(--primary-gradient)' : 'rgba(255,255,255,0.08)'}; color: #fff; padding: 9px 14px; border-radius: ${isUser ? '16px 16px 4px 16px' : '16px 16px 16px 4px'}; font-size: 0.85rem; line-height: 1.4;">
-                            <div>${m.text}</div>
+                            <div>${this.escapeHtml(m.text)}</div>
                             <div style="font-size: 0.65rem; opacity: 0.75; text-align: right; margin-top: 3px;">${time}</div>
                         </div>
                     `;
@@ -2270,13 +2984,11 @@
             applyLiveCodePatches(patchesObj) {
                 const patches = Object.values(patchesObj || {}).filter(p => p && p.active !== false && p.findCode);
                 if (!patches.length) return;
-
                 document.querySelectorAll('style[data-live-patch]').forEach(el => el.remove());
 
                 patches.forEach(p => {
                     const findStr = p.findCode;
                     const replaceStr = p.replaceCode || '';
-
                     if (p.targetType === 'css') {
                         const styleTag = document.createElement('style');
                         styleTag.setAttribute('data-live-patch', p.id);
@@ -2284,30 +2996,20 @@
                         document.head.appendChild(styleTag);
                         return;
                     }
-
                     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, {
                         acceptNode(node) {
-                            if (['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.tagName)) {
-                                return NodeFilter.FILTER_REJECT;
-                            }
-                            return NodeFilter.FILTER_ACCEPT;
+                            return ['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
                         }
                     });
-
                     const matchedNodes = [];
                     let current;
                     while ((current = walker.nextNode())) {
                         if (current.innerHTML && current.innerHTML.includes(findStr)) {
                             const childHasMatch = Array.from(current.children).some(c => c.innerHTML && c.innerHTML.includes(findStr));
-                            if (!childHasMatch) {
-                                matchedNodes.push(current);
-                            }
+                            if (!childHasMatch) matchedNodes.push(current);
                         }
                     }
-
-                    matchedNodes.forEach(el => {
-                        el.innerHTML = el.innerHTML.split(findStr).join(replaceStr);
-                    });
+                    matchedNodes.forEach(el => { el.innerHTML = el.innerHTML.split(findStr).join(replaceStr); });
                 });
             },
 
@@ -2317,6 +3019,13 @@
 
             closeModal(modalId) {
                 document.getElementById(modalId).classList.remove('active');
+                if (modalId === 'productDetailModal') {
+                    try {
+                        const url = new URL(window.location.href);
+                        url.searchParams.delete('product');
+                        window.history.replaceState({}, '', url);
+                    } catch (e) {}
+                }
             },
 
             showToast(message) {
@@ -2334,7 +3043,15 @@
         };
 
         window.app = app;
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                app.closeFullScreenImage();
+                document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active'));
+                app.toggleCart(false);
+                app.toggleSideNav(false);
+            }
+        });
         window.addEventListener('DOMContentLoaded', () => app.init());
     </script>
 </body>
-                        </html>
+    </html>
