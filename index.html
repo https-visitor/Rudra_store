@@ -1321,6 +1321,8 @@
                 storeName: "RUDRA STORE",
                 bannerText: "🚀 Special Launch Sale: Use code APEXNEW for free express shipping!",
                 currency: "₹",
+                priceTaxTag: "Without GST",
+                deliveryTag: "Free Delivery",
                 whatsapp: "919876543210",
                 gmail: "support@apexstore.com",
                 telegram: "apexstore_support"
@@ -1362,9 +1364,25 @@
                 startX: 0, startY: 0, initialPinchDist: 0, initialScale: 1, lastTap: 0
             },
 
-            init() {
+            async preloadInterestedProducts() {
+                const viewedIds = JSON.parse(localStorage.getItem('apex_interested_ids') || '[]');
+                if (!viewedIds.length) return;
+
+                for (const id of viewedIds) {
+                    if (state.products[id]) continue;
+                    try {
+                        const snap = await get(ref(db, `products/${id}`));
+                        if (snap.exists() && !snap.val()._isPointer) {
+                            this.upsertSingleProduct(id, snap.val());
+                        }
+                    } catch (e) {}
+                }
+            },
+
+            async init() {
                 this.populateStatesDropdown('chkState');
                 this.populateStatesDropdown('profState');
+                await this.preloadInterestedProducts();
                 this.setupRealtimeListeners();
                 this.initBatchScrollObserver();
                 this.loadLocalProfile();
@@ -1431,7 +1449,7 @@
                     : "4.5";
 
                 const salesStats = this.getRealDeliveredSales(prod.id);
-                const totalBought = salesStats.year || prodReviews.length;
+                const totalBought = Math.max(Number(prod.soldCount) || 0, salesStats.year) || prodReviews.length;
 
                 const card = document.createElement('div');
                 card.className = 'product-card';
@@ -1467,6 +1485,10 @@
                             <span class="price-current">${this.cur()}${Number(prod.price).toLocaleString()}</span>
                             ${prod.originalPrice ? `<span class="price-original">${this.cur()}${Number(prod.originalPrice).toLocaleString()}</span>` : ''}
                             ${discount ? `<span style="color:#10b981; font-size:0.75rem; font-weight:800;">${discount}% off</span>` : ''}
+                        </div>
+                        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
+                            ${(prod.taxNote || state.settings.priceTaxTag) ? `<span style="font-size:0.65rem; font-weight:700; color:#f59e0b; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); padding:1px 6px; border-radius:4px;">${this.escapeHtml(prod.taxNote || state.settings.priceTaxTag)}</span>` : ''}
+                            ${(prod.deliveryNote || state.settings.deliveryTag) ? `<span style="font-size:0.65rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:1px 6px; border-radius:4px;"><i class="fa-solid fa-truck-fast" style="font-size:0.58rem;"></i> ${this.escapeHtml(prod.deliveryNote || state.settings.deliveryTag)}</span>` : ''}
                         </div>
 
                         ${discount ? `
@@ -1905,7 +1927,21 @@
                 if (!grid) return;
                 grid.innerHTML = '';
 
-                const prods = Object.values(state.products).filter(p => this.matchesActiveFilter(p));
+                const viewedIds = JSON.parse(localStorage.getItem('apex_interested_ids') || '[]');
+                const favCat = (localStorage.getItem('apex_interested_cat') || '').toLowerCase();
+
+                const prods = Object.values(state.products)
+                    .filter(p => this.matchesActiveFilter(p))
+                    .sort((a, b) => {
+                        const idxA = viewedIds.indexOf(a.id);
+                        const idxB = viewedIds.indexOf(b.id);
+                        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+                        if (idxA !== -1) return -1;
+                        if (idxB !== -1) return 1;
+                        const catA = (a.category || '').toLowerCase() === favCat ? 1 : 0;
+                        const catB = (b.category || '').toLowerCase() === favCat ? 1 : 0;
+                        return catB - catA;
+                    });
 
                 prods.forEach(prod => {
                     grid.appendChild(this.createProductCardElement(prod));
@@ -2010,9 +2046,19 @@
                 return { basePrice, offPerItem, finalUnitPrice, appliedTierQty: matched ? matched.qty : null };
             },
 
+            trackProductInterest(productId, category) {
+                try {
+                    let viewedIds = JSON.parse(localStorage.getItem('apex_interested_ids') || '[]');
+                    viewedIds = [productId, ...viewedIds.filter(id => id !== productId)].slice(0, 15);
+                    localStorage.setItem('apex_interested_ids', JSON.stringify(viewedIds));
+                    if (category) localStorage.setItem('apex_interested_cat', category);
+                } catch (e) {}
+            },
+
             showProductDetails(productId) {
                 const prod = state.products[productId];
                 if (!prod) return;
+                this.trackProductInterest(productId, prod.category);
 
                 const inStock = prod.stock > 0;
                 const sales = this.getRealDeliveredSales(productId);
@@ -2293,7 +2339,8 @@
             buyNowDetail(productId) {
                 const prod = state.products[productId];
                 const qty = parseInt(document.getElementById('detail-qty-val')?.innerText) || 1;
-                if (!prod || prod.stock < qty) {
+                const availableStock = Number(prod?.stock) || 0;
+                if (!prod || availableStock < qty) {
                     this.showToast('Requested quantity is out of stock.');
                     return;
                 }
@@ -2709,20 +2756,24 @@
                 }
 
                 try {
-                    // Atomic Stock Verification & Deduction using runTransaction
+                    // Live Stock Verification & Deduction
                     for (const item of checkoutList) {
                         const prod = state.products[item.id];
                         if (!prod) throw new Error('Product unavailable.');
                         const targetDb = (prod.storageNodeId && storageDbs[prod.storageNodeId]) ? storageDbs[prod.storageNodeId] : db;
                         const stockRef = ref(targetDb, `products/${item.id}/stock`);
-                        const txResult = await runTransaction(stockRef, (currentStock) => {
-                            if (currentStock === null || currentStock < item.qty) return; // Abort transaction
-                            return currentStock - item.qty;
-                        });
-                        if (!txResult.committed) {
+
+                        // Pehle live stock fetch karein taaki null issue na aaye
+                        const liveSnap = await get(stockRef);
+                        const liveStock = liveSnap.exists() ? Number(liveSnap.val()) : Number(prod.stock || 0);
+
+                        if (liveStock < item.qty) {
                             throw new Error(`Sorry, "${prod.name}" just went out of stock!`);
                         }
-                        prod.stock = txResult.snapshot.val();
+
+                        const updatedStock = liveStock - item.qty;
+                        await set(stockRef, updatedStock);
+                        prod.stock = updatedStock;
                     }
 
                     const fullFormattedAddress = `${village}${landmark ? ' (' + landmark + ')' : ''}, Post: ${post}, Dist: ${district}, ${stateVal}, ${country} - ${pincode}`;
@@ -2774,6 +2825,9 @@
                         paidAmount: 0,
                         paymentMethod: payment,
                         status: "Confirmed",
+                        statusDates: {
+                            "Confirmed": new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+                        },
                         timestamp: Date.now()
                     };
 
@@ -2916,10 +2970,18 @@
                         `;
                     }).join('');
 
+                    const orderDateStr = ord.timestamp 
+                        ? new Date(Number(ord.timestamp)).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) 
+                        : '';
+                    const statusDates = ord.statusDates || {};
+
                     return `
                         <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:14px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                                <strong style="font-size:0.9rem;">#${ord.orderId}</strong>
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+                                <div>
+                                    <strong style="font-size:0.9rem;">#${ord.orderId}</strong>
+                                    ${orderDateStr ? `<div style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;"><i class="fa-regular fa-calendar"></i> Ordered on: <strong>${orderDateStr}</strong></div>` : ''}
+                                </div>
                                 <span style="font-size:0.85rem; color:var(--accent-gold); font-weight:800;">Total: ₹${totalAmt.toLocaleString()}</span>
                             </div>
 
@@ -2943,12 +3005,16 @@
                             </div>
 
                             <div class="timeline">
-                                ${statusSequence.map((step, idx) => `
+                                ${statusSequence.map((step, idx) => {
+                                    const stepDate = statusDates[step] || (idx === 0 ? orderDateStr : '');
+                                    return `
                                     <div class="timeline-step ${idx < currentIdx ? 'completed' : (idx === currentIdx ? 'active' : '')}">
                                         <div class="step-circle">${idx < currentIdx ? '✓' : idx + 1}</div>
                                         <div class="step-label">${step}</div>
+                                        ${stepDate ? `<div style="font-size:0.6rem; color:#10b981; font-weight:700; margin-top:3px;">${this.escapeHtml(stepDate)}</div>` : ''}
                                     </div>
-                                `).join('')}
+                                    `;
+                                }).join('')}
                             </div>
 
                             ${canEdit ? `
